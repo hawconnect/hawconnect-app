@@ -15,7 +15,6 @@ export const ServiceStatus = {
 	App: 'app',
 	SignIn: 'signin',
 	Mensa: 'mensa',
-	Map: 'map',
 	Website: 'website'
 } as const
 
@@ -27,12 +26,11 @@ export interface CriticalEndpoint {
 	key: string
 }
 
-/** The five parts served by the status Worker. */
+/** The four parts served by the status Worker. */
 export const CRITICAL_GATUS_ENDPOINTS: readonly CriticalEndpoint[] = [
 	{ id: ServiceStatus.App, key: 'hawconnect_app' },
 	{ id: ServiceStatus.SignIn, key: 'hawconnect_signin' },
 	{ id: ServiceStatus.Mensa, key: 'hawconnect_mensa' },
-	{ id: ServiceStatus.Map, key: 'hawconnect_map' },
 	{ id: ServiceStatus.Website, key: 'hawconnect_website' }
 ] as const
 

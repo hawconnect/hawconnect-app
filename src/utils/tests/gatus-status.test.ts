@@ -119,20 +119,20 @@ describe('sortProbesNewestFirst', () => {
 
 describe('matchesServiceOutage', () => {
 	const isDown = (id: (typeof ServiceStatus)[keyof typeof ServiceStatus]) =>
-		id === ServiceStatus.Map
+		id === ServiceStatus.Website
 
 	it('returns false when no services are provided', () => {
 		expect(matchesServiceOutage(isDown, undefined)).toBe(false)
 	})
 
 	it('matches a single related service', () => {
-		expect(matchesServiceOutage(isDown, ServiceStatus.Map)).toBe(true)
+		expect(matchesServiceOutage(isDown, ServiceStatus.Website)).toBe(true)
 		expect(matchesServiceOutage(isDown, ServiceStatus.Mensa)).toBe(false)
 	})
 
 	it('matches when any related service is down', () => {
 		expect(
-			matchesServiceOutage(isDown, [ServiceStatus.Mensa, ServiceStatus.Map])
+			matchesServiceOutage(isDown, [ServiceStatus.Mensa, ServiceStatus.Website])
 		).toBe(true)
 		expect(
 			matchesServiceOutage(isDown, [ServiceStatus.Mensa, ServiceStatus.App])
@@ -143,9 +143,9 @@ describe('matchesServiceOutage', () => {
 describe('filterMatchingOutages', () => {
 	const unhealthy = [
 		{
-			id: ServiceStatus.Map,
-			key: 'hawconnect_map',
-			name: 'map',
+			id: ServiceStatus.Website,
+			key: 'hawconnect_website',
+			name: 'website',
 			healthy: false
 		},
 		{
@@ -161,7 +161,7 @@ describe('filterMatchingOutages', () => {
 	})
 
 	it('filters to overlapping services', () => {
-		expect(filterMatchingOutages(unhealthy, ServiceStatus.Map)).toEqual([
+		expect(filterMatchingOutages(unhealthy, ServiceStatus.Website)).toEqual([
 			unhealthy[0]
 		])
 		expect(
@@ -189,12 +189,12 @@ describe('createPreviewSnapshot', () => {
 	it('marks requested services unhealthy', () => {
 		const snapshot = createPreviewSnapshot([
 			ServiceStatus.Mensa,
-			ServiceStatus.Map
+			ServiceStatus.Website
 		])
-		expect(snapshot.signature).toBe('map|mensa')
+		expect(snapshot.signature).toBe('mensa|website')
 		expect(snapshot.unhealthy.map((s) => s.id).sort()).toEqual([
-			ServiceStatus.Map,
-			ServiceStatus.Mensa
+			ServiceStatus.Mensa,
+			ServiceStatus.Website
 		])
 		expect(
 			snapshot.services.find((s) => s.id === ServiceStatus.App)?.healthy
@@ -409,7 +409,6 @@ describe('fetchCriticalServiceStatus', () => {
 			'hawconnect_app',
 			'hawconnect_signin',
 			'hawconnect_mensa',
-			'hawconnect_map',
 			'hawconnect_website'
 		])
 	})
