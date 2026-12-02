@@ -248,10 +248,7 @@ export default function ClEventsPage({
 					}}
 				/>
 			) : clEventsResult.isPaused && !clEventsResult.isSuccess ? (
-				<ErrorView
-					title={networkError}
-					statusServices={ServiceStatus.CampusLife}
-				/>
+				<ErrorView title={networkError} statusServices={ServiceStatus.App} />
 			) : (
 				<View style={styles.contentContainer}>
 					{clEventsResult.data != null ? (

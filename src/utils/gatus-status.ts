@@ -12,9 +12,11 @@ export function isStatusBannerPreview(): boolean {
 export const STATUS_BANNER_PREVIEW = isStatusBannerPreview()
 
 export const ServiceStatus = {
-	Backend: 'backend',
-	CampusLife: 'campusLife',
-	Map: 'map'
+	App: 'app',
+	SignIn: 'signin',
+	Mensa: 'mensa',
+	Map: 'map',
+	Website: 'website'
 } as const
 
 export type ServiceStatus = (typeof ServiceStatus)[keyof typeof ServiceStatus]
@@ -25,11 +27,13 @@ export interface CriticalEndpoint {
 	key: string
 }
 
-/** App-critical monitors only — ignore beta, landing, office presence, etc. */
+/** The five parts served by the status Worker. */
 export const CRITICAL_GATUS_ENDPOINTS: readonly CriticalEndpoint[] = [
-	{ id: ServiceStatus.Backend, key: 'hawconnect-app_backend-api' },
-	{ id: ServiceStatus.CampusLife, key: 'hawconnect-app_campus-life-api' },
-	{ id: ServiceStatus.Map, key: 'hawconnect-app_map-server' }
+	{ id: ServiceStatus.App, key: 'hawconnect_app' },
+	{ id: ServiceStatus.SignIn, key: 'hawconnect_signin' },
+	{ id: ServiceStatus.Mensa, key: 'hawconnect_mensa' },
+	{ id: ServiceStatus.Map, key: 'hawconnect_map' },
+	{ id: ServiceStatus.Website, key: 'hawconnect_website' }
 ] as const
 
 export interface ServiceHealth {
@@ -121,7 +125,7 @@ export function shouldClearDismissedSignature(
 }
 
 export function createPreviewSnapshot(
-	ids: ServiceStatus[] = [ServiceStatus.Backend, ServiceStatus.CampusLife]
+	ids: ServiceStatus[] = [ServiceStatus.App, ServiceStatus.Mensa]
 ): ServiceStatusSnapshot {
 	const services: ServiceHealth[] = CRITICAL_GATUS_ENDPOINTS.map((endpoint) => {
 		const unhealthy = ids.includes(endpoint.id)

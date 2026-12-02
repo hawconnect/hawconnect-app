@@ -38,7 +38,7 @@ export default function CafeteriasScreen(): React.JSX.Element {
 		return (
 			<ErrorView
 				title={networkError}
-				statusServices={ServiceStatus.Backend}
+				statusServices={[ServiceStatus.Mensa, ServiceStatus.App]}
 				onRefresh={refetchByUser}
 				refreshing={isRefetchingByUser}
 			/>

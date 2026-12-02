@@ -66,7 +66,9 @@ export default function CafeteriaDetailScreen(): React.JSX.Element {
 		return (
 			<ErrorView
 				title={failed ? networkError : t('cafeterias.unavailable')}
-				statusServices={failed ? ServiceStatus.Backend : undefined}
+				statusServices={
+					failed ? [ServiceStatus.Mensa, ServiceStatus.App] : undefined
+				}
 				onRefresh={refetchByUser}
 				refreshing={isRefetchingByUser}
 			/>

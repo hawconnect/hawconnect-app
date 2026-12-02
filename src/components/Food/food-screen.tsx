@@ -249,7 +249,7 @@ function FoodScreen(): React.JSX.Element {
 					) : isPaused && !isSuccess ? (
 						<ErrorView
 							title={networkError}
-							statusServices={ServiceStatus.Backend}
+							statusServices={[ServiceStatus.Mensa, ServiceStatus.App]}
 							onRefresh={refetchByUser}
 							refreshing={isRefetchingByUser}
 						/>
