@@ -120,9 +120,11 @@
 			"link": "Systemstatus anzeigen",
 			"dismiss": "Statusbanner schließen",
 			"services": {
-				"campusLife": "Campus Life",
+				"app": "App",
+				"signin": "Anmeldung",
+				"mensa": "Mensa-Speiseplan",
 				"map": "Campus-Karte",
-				"backend": "HAWConnect-API"
+				"website": "Website"
 			}
 		}
 	}

@@ -127,21 +127,15 @@ describe('matchesServiceOutage', () => {
 
 	it('matches a single related service', () => {
 		expect(matchesServiceOutage(isDown, ServiceStatus.Map)).toBe(true)
-		expect(matchesServiceOutage(isDown, ServiceStatus.CampusLife)).toBe(false)
+		expect(matchesServiceOutage(isDown, ServiceStatus.Mensa)).toBe(false)
 	})
 
 	it('matches when any related service is down', () => {
 		expect(
-			matchesServiceOutage(isDown, [
-				ServiceStatus.CampusLife,
-				ServiceStatus.Map
-			])
+			matchesServiceOutage(isDown, [ServiceStatus.Mensa, ServiceStatus.Map])
 		).toBe(true)
 		expect(
-			matchesServiceOutage(isDown, [
-				ServiceStatus.CampusLife,
-				ServiceStatus.Backend
-			])
+			matchesServiceOutage(isDown, [ServiceStatus.Mensa, ServiceStatus.App])
 		).toBe(false)
 	})
 })
@@ -150,14 +144,14 @@ describe('filterMatchingOutages', () => {
 	const unhealthy = [
 		{
 			id: ServiceStatus.Map,
-			key: 'hawconnect-app_map-server',
+			key: 'hawconnect_map',
 			name: 'map',
 			healthy: false
 		},
 		{
-			id: ServiceStatus.CampusLife,
-			key: 'hawconnect-app_campus-life-api',
-			name: 'campusLife',
+			id: ServiceStatus.Mensa,
+			key: 'hawconnect_mensa',
+			name: 'mensa',
 			healthy: false
 		}
 	]
@@ -171,22 +165,19 @@ describe('filterMatchingOutages', () => {
 			unhealthy[0]
 		])
 		expect(
-			filterMatchingOutages(unhealthy, [
-				ServiceStatus.Backend,
-				ServiceStatus.CampusLife
-			])
+			filterMatchingOutages(unhealthy, [ServiceStatus.App, ServiceStatus.Mensa])
 		).toEqual([unhealthy[1]])
 	})
 })
 
 describe('buildSignature', () => {
 	it('sorts ids for a stable dismiss key', () => {
-		expect(
-			buildSignature([ServiceStatus.Backend, ServiceStatus.CampusLife])
-		).toBe('backend|campusLife')
-		expect(
-			buildSignature([ServiceStatus.CampusLife, ServiceStatus.Backend])
-		).toBe('backend|campusLife')
+		expect(buildSignature([ServiceStatus.App, ServiceStatus.Mensa])).toBe(
+			'app|mensa'
+		)
+		expect(buildSignature([ServiceStatus.Mensa, ServiceStatus.App])).toBe(
+			'app|mensa'
+		)
 	})
 
 	it('returns empty string for no outages', () => {
@@ -197,22 +188,22 @@ describe('buildSignature', () => {
 describe('createPreviewSnapshot', () => {
 	it('marks requested services unhealthy', () => {
 		const snapshot = createPreviewSnapshot([
-			ServiceStatus.CampusLife,
+			ServiceStatus.Mensa,
 			ServiceStatus.Map
 		])
-		expect(snapshot.signature).toBe('campusLife|map')
+		expect(snapshot.signature).toBe('map|mensa')
 		expect(snapshot.unhealthy.map((s) => s.id).sort()).toEqual([
-			ServiceStatus.CampusLife,
-			ServiceStatus.Map
+			ServiceStatus.Map,
+			ServiceStatus.Mensa
 		])
 		expect(
-			snapshot.services.find((s) => s.id === ServiceStatus.Backend)?.healthy
+			snapshot.services.find((s) => s.id === ServiceStatus.App)?.healthy
 		).toBe(true)
 	})
 
-	it('defaults to backend and campus life when no ids are passed', () => {
+	it('defaults to app and mensa when no ids are passed', () => {
 		const snapshot = createPreviewSnapshot()
-		expect(snapshot.signature).toBe('backend|campusLife')
+		expect(snapshot.signature).toBe('app|mensa')
 		expect(snapshot.services).toHaveLength(CRITICAL_GATUS_ENDPOINTS.length)
 	})
 })
@@ -280,16 +271,14 @@ describe('fetchCriticalServiceStatus', () => {
 		}) as unknown as typeof fetch
 
 		const snapshot = await fetchCriticalServiceStatus()
-		expect(snapshot.signature).toBe('backend|campusLife')
+		expect(snapshot.signature).toBe('app|mensa')
 		expect(snapshot.unhealthy).toHaveLength(2)
 	})
 
 	it('uses a single bulk statuses request', async () => {
 		const fetchMock = mock(async (input: RequestInfo | URL) => {
 			expect(String(input)).toContain('/api/v1/endpoints/statuses')
-			expect(String(input)).not.toContain(
-				'hawconnect-app_campus-life-api/statuses'
-			)
+			expect(String(input)).not.toContain('hawconnect_mensa/statuses')
 			return new Response(JSON.stringify(bulkResponse()), { status: 200 })
 		}) as unknown as typeof fetch
 		globalThis.fetch = fetchMock
@@ -315,10 +304,10 @@ describe('fetchCriticalServiceStatus', () => {
 			return new Response(
 				JSON.stringify(
 					bulkResponse({
-						'hawconnect-app_campus-life-api': gatusJson(
-							'hawconnect-app_campus-life-api',
+						hawconnect_mensa: gatusJson(
+							'hawconnect_mensa',
 							[probe(false), probe(false)],
-							'Campus-Life-API'
+							'Mensa'
 						)
 					})
 				),
@@ -327,11 +316,11 @@ describe('fetchCriticalServiceStatus', () => {
 		}) as unknown as typeof fetch
 
 		const snapshot = await fetchCriticalServiceStatus()
-		expect(snapshot.signature).toBe('campusLife')
+		expect(snapshot.signature).toBe('mensa')
 		expect(snapshot.unhealthy).toHaveLength(1)
 		expect(snapshot.unhealthy[0]).toMatchObject({
-			id: ServiceStatus.CampusLife,
-			name: 'Campus-Life-API',
+			id: ServiceStatus.Mensa,
+			name: 'Mensa',
 			healthy: false
 		})
 	})
@@ -381,23 +370,48 @@ describe('fetchCriticalServiceStatus', () => {
 		globalThis.fetch = mock(async () => {
 			return new Response(
 				JSON.stringify([
-					gatusJson(
-						'hawconnect-app_campus-life-api',
-						[probe(false), probe(false)],
-						'Campus-Life-API'
-					)
+					gatusJson('hawconnect_mensa', [probe(false), probe(false)], 'Mensa')
 				]),
 				{ status: 200 }
 			)
 		}) as unknown as typeof fetch
 
 		const snapshot = await fetchCriticalServiceStatus()
-		expect(snapshot.signature).toBe('campusLife')
+		expect(snapshot.signature).toBe('mensa')
 		expect(
 			snapshot.services
-				.filter((s) => s.id !== ServiceStatus.CampusLife)
+				.filter((s) => s.id !== ServiceStatus.Mensa)
 				.every((s) => s.healthy)
 		).toBe(true)
+	})
+
+	it('marks only mensa unhealthy for hawconnect_mensa failures', async () => {
+		globalThis.fetch = mock(async () => {
+			return new Response(
+				JSON.stringify(
+					bulkResponse({
+						hawconnect_mensa: gatusJson(
+							'hawconnect_mensa',
+							[probe(false), probe(false)],
+							'mensa'
+						)
+					})
+				),
+				{ status: 200 }
+			)
+		}) as unknown as typeof fetch
+
+		const snapshot = await fetchCriticalServiceStatus()
+		const byId = (id: string) => snapshot.services.find((s) => s.id === id)
+		expect(byId('mensa')?.healthy).toBe(false)
+		expect(byId('app')?.healthy).toBe(true)
+		expect(CRITICAL_GATUS_ENDPOINTS.map((e) => e.key)).toEqual([
+			'hawconnect_app',
+			'hawconnect_signin',
+			'hawconnect_mensa',
+			'hawconnect_map',
+			'hawconnect_website'
+		])
 	})
 
 	it('sends a User-Agent on native and omits it on web', async () => {
@@ -426,12 +440,12 @@ describe('fetchCriticalServiceStatus', () => {
 			return new Response(
 				JSON.stringify([
 					{
-						name: 'Campus-Life-API',
+						name: 'Mensa',
 						group: 'HAWConnect App',
-						key: 'hawconnect-app_campus-life-api'
+						key: 'hawconnect_mensa'
 					},
 					...CRITICAL_GATUS_ENDPOINTS.filter(
-						(e) => e.key !== 'hawconnect-app_campus-life-api'
+						(e) => e.key !== 'hawconnect_mensa'
 					).map((endpoint) => gatusJson(endpoint.key, [probe(true)]))
 				]),
 				{ status: 200 }

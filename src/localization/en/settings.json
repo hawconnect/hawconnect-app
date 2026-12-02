@@ -120,9 +120,11 @@
 			"link": "View system status",
 			"dismiss": "Dismiss status banner",
 			"services": {
-				"campusLife": "Campus Life",
-				"map": "Campus Map",
-				"backend": "HAWConnect API"
+				"app": "App",
+				"signin": "Sign-in",
+				"mensa": "Mensa menu",
+				"map": "Campus map",
+				"website": "Website"
 			}
 		}
 	}
