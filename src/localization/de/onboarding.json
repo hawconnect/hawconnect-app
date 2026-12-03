@@ -30,5 +30,33 @@
 			"title": "Campus Life",
 			"description": "Events, Clubs und News aus dem studentischen Leben."
 		}
+	},
+	"campus": {
+		"title": "Wo studierst du?",
+		"lead": "Wähle deine Standorte. Wir zeigen zuerst deren Mensa-Speisepläne. Du kannst das später ändern.",
+		"berliner-tor": {
+			"title": "Berliner Tor",
+			"description": "Mensa Berliner Tor"
+		},
+		"bergedorf": {
+			"title": "Bergedorf",
+			"description": "Mensa Bergedorf"
+		},
+		"finkenau": {
+			"title": "Finkenau",
+			"description": "Mensa Finkenau"
+		},
+		"armgartstrasse": {
+			"title": "Armgartstraße",
+			"description": "Hier gibt es keine Mensa, die nächste wird angezeigt."
+		}
+	},
+	"food": {
+		"title": "Wie isst du?",
+		"lead": "Wähle, was für dich gilt. Die Mensa-Liste zeigt nur passende Gerichte.",
+		"diet": "Ernährung",
+		"allergens": "Allergene",
+		"allergensLead": "Gerichte mit diesen Stoffen ausblenden.",
+		"note": "Allergen-Infos stammen vom Studierendenwerk. Frag im Zweifel immer an der Theke nach."
 	}
 }
