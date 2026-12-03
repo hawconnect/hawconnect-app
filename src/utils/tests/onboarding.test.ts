@@ -158,9 +158,11 @@ describe('quickFilterChanges', () => {
 
 describe('campus pre-selection after restart', () => {
 	it('restores the saved campus from the stored restaurants', () => {
+		useFoodFilterStore.setState(useFoodFilterStore.getInitialState(), true)
 		useFoodFilterStore.getState().setSelectedRestaurants(['BergedorfMensa'])
 		expect(
 			restaurantsToCampuses(useFoodFilterStore.getState().selectedRestaurants)
 		).toEqual(['bergedorf'])
+		useFoodFilterStore.setState(useFoodFilterStore.getInitialState(), true)
 	})
 })

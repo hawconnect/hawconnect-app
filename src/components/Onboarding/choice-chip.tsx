@@ -24,7 +24,7 @@ export default function ChoiceChip({
 			className={`min-h-11 px-4 justify-center rounded-infinite border-hairline active:opacity-60 ${checked ? 'bg-primary border-primary' : 'bg-card border-border'}`}
 		>
 			<Text
-				className={`text-base font-semibold ${checked ? 'text-white' : 'text-text'}`}
+				className={`text-base font-semibold ${checked ? 'text-on-primary' : 'text-text'}`}
 			>
 				{label}
 			</Text>
