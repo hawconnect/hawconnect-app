@@ -86,12 +86,38 @@ export function readOnboardingSignals(
 
 export type StartRoute = '/onboarding' | '/(tabs)'
 
-/** Where `/` leads: Home once onboarded or for an existing user, else onboarding. */
+/**
+ * Where `/` leads. `true` opens Home and `false` means onboarding is running
+ * (started, or asked for again), so it always opens onboarding. Only
+ * `undefined` (never decided) lets existing-user content skip it.
+ */
 export function decideStartRoute(state: {
 	isOnboarded: boolean | undefined
 	existing: boolean
 }): StartRoute {
-	return state.isOnboarded === true || state.existing
-		? '/(tabs)'
-		: '/onboarding'
+	if (state.isOnboarded !== undefined)
+		return state.isOnboarded ? '/(tabs)' : '/onboarding'
+	return state.existing ? '/(tabs)' : '/onboarding'
+}
+
+export interface StartPlan {
+	route: StartRoute
+	/** What the gate stores: `onboarded` → setOnboarded, `started` → resetOnboarded. */
+	persist: 'onboarded' | 'started' | null
+}
+
+/**
+ * The gate's decision. Reads existing-user content only while `isOnboarded`
+ * is undefined, and marks onboarding as started before redirecting there, so
+ * choices saved mid-flow never make the student look existing.
+ */
+export function planStart(state: {
+	isOnboarded: boolean | undefined
+	readExisting: () => boolean
+}): StartPlan {
+	const existing =
+		state.isOnboarded === undefined ? state.readExisting() : false
+	const route = decideStartRoute({ isOnboarded: state.isOnboarded, existing })
+	if (route === '/onboarding') return { route, persist: 'started' }
+	return { route, persist: state.isOnboarded === true ? null : 'onboarded' }
 }
