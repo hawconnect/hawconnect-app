@@ -9,7 +9,8 @@
 				"dashboard": "Startseite",
 				"food": "Essen",
 				"language": "Sprache",
-				"timetable": "Stundenplan"
+				"timetable": "Stundenplan",
+				"onboarding": "Einführung erneut zeigen"
 			},
 			"appearance": {
 				"title": "Darstellung",

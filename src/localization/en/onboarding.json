@@ -64,5 +64,12 @@
 		"lead": "Stays on this device.",
 		"help": "Paste the calendar link from myHAW or choose an .ics file. You can add more calendars later under Calendar.",
 		"showMeHow": "Show me how"
+	},
+	"done": {
+		"title": "You're all set",
+		"nextClass": "Your next class",
+		"ongoing": "Ongoing",
+		"hint": "Add your timetable anytime in the Calendar tab.",
+		"start": "Go to Home"
 	}
 }

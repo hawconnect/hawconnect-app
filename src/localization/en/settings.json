@@ -9,7 +9,8 @@
 				"dashboard": "Home screen",
 				"food": "Food",
 				"language": "Language",
-				"timetable": "Timetable"
+				"timetable": "Timetable",
+				"onboarding": "Show introduction again"
 			},
 			"appearance": {
 				"title": "Appearance",
