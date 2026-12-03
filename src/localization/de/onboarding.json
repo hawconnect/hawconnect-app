@@ -1,0 +1,34 @@
+{
+	"actions": {
+		"continue": "Weiter",
+		"skip": "Überspringen",
+		"skipSetup": "Einrichtung überspringen",
+		"skipForNow": "Später"
+	},
+	"progress": "Schritt {{current}} von {{total}}",
+	"welcome": {
+		"title": "Willkommen bei HAWConnect",
+		"lead": "Deine Campus-App für die HAW Hamburg. Von Studierenden gemacht, kostenlos, ohne Konto.",
+		"start": "Los geht's"
+	},
+	"features": {
+		"title": "Das steckt drin",
+		"lead": "Alles für deinen Tag auf dem Campus, in einer App.",
+		"schedule": {
+			"title": "Stundenplan",
+			"description": "Dein Stundenplan und die nächsten Veranstaltungen auf einen Blick."
+		},
+		"food": {
+			"title": "Mensa-Speiseplan",
+			"description": "Die Gerichte von heute, gefiltert nach deiner Ernährung."
+		},
+		"map": {
+			"title": "Campusplan",
+			"description": "Finde Gebäude und Räume an jedem Standort."
+		},
+		"campusLife": {
+			"title": "Campus Life",
+			"description": "Events, Clubs und News aus dem studentischen Leben."
+		}
+	}
+}

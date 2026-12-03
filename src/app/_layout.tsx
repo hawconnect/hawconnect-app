@@ -161,6 +161,10 @@ function RootLayout(): React.JSX.Element {
 						gestureEnabled: false
 					}}
 				/>
+				<Stack.Screen
+					name="onboarding"
+					options={{ headerShown: false, gestureEnabled: false }}
+				/>
 
 				<Stack.Screen
 					name="(screens)/login"

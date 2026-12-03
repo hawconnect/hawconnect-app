@@ -71,3 +71,15 @@ export async function readOnboardingSignals(): Promise<OnboardingSignals> {
 		dashboardOrderKey: typeof dashboardOrder === 'string'
 	}
 }
+
+export type StartRoute = '/onboarding' | '/(tabs)'
+
+/** Where `/` leads: Home once onboarded or for an existing user, else onboarding. */
+export function decideStartRoute(state: {
+	isOnboarded: boolean | undefined
+	existing: boolean
+}): StartRoute {
+	return state.isOnboarded === true || state.existing
+		? '/(tabs)'
+		: '/onboarding'
+}
