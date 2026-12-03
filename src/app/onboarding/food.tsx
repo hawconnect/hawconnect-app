@@ -2,7 +2,7 @@ import { useRouter } from 'expo-router'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Text, View } from 'react-native'
-import { allergenOptions } from '@/components/Food/allergen-options'
+import { allergenOnlyOptions } from '@/components/Food/allergen-options'
 import ChoiceChip from '@/components/Onboarding/choice-chip'
 import OnboardingScreen from '@/components/Onboarding/onboarding-screen'
 import { useFoodFilterStore } from '@/hooks/useFoodFilterStore'
@@ -35,7 +35,7 @@ export default function OnboardingFood(): React.JSX.Element {
 		const before = store.allergenSelection
 		const wanted = new Set(allergens)
 		const current = new Set(before)
-		for (const { key } of allergenOptions(i18n.language))
+		for (const { key } of allergenOnlyOptions(i18n.language))
 			if (wanted.has(key) !== current.has(key))
 				useFoodFilterStore.getState().toggleSelectedAllergens(key)
 		router.push('/onboarding/calendar')
@@ -79,7 +79,7 @@ export default function OnboardingFood(): React.JSX.Element {
 				</Text>
 				<Text className="text-label text-sm">{t('food.allergensLead')}</Text>
 				<View className="flex-row flex-wrap gap-2">
-					{allergenOptions(i18n.language).map(({ key, title }) => (
+					{allergenOnlyOptions(i18n.language).map(({ key, title }) => (
 						<ChoiceChip
 							key={key}
 							testID={`onboarding-allergen-${key}`}
