@@ -58,5 +58,11 @@
 		"allergens": "Allergens",
 		"allergensLead": "Hide meals containing these.",
 		"note": "Allergen info comes from the Studierendenwerk. Always check at the counter."
+	},
+	"calendar": {
+		"title": "Add your timetable",
+		"lead": "Stays on this device.",
+		"help": "Paste the calendar link from myHAW or choose an .ics file. You can add more calendars later under Calendar.",
+		"showMeHow": "Show me how"
 	}
 }
