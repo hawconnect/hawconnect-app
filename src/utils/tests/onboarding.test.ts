@@ -9,13 +9,12 @@ import {
 	campusesToRestaurants,
 	isExistingUser,
 	type OnboardingSignals,
-	restaurantsToCampuses,
-	timetableHasData
+	restaurantsToCampuses
 } from '@/utils/onboarding'
 
 const none: OnboardingSignals = {
 	importedCalendars: 0,
-	timetableData: false,
+	timetableKey: false,
 	foodFilterKey: false,
 	dashboardOrderKey: false
 }
@@ -62,7 +61,7 @@ describe('isExistingUser', () => {
 
 	it('is true for any single signal', () => {
 		expect(isExistingUser({ ...none, importedCalendars: 1 })).toBe(true)
-		expect(isExistingUser({ ...none, timetableData: true })).toBe(true)
+		expect(isExistingUser({ ...none, timetableKey: true })).toBe(true)
 		expect(isExistingUser({ ...none, foodFilterKey: true })).toBe(true)
 		expect(isExistingUser({ ...none, dashboardOrderKey: true })).toBe(true)
 	})
@@ -81,16 +80,5 @@ describe('store actions', () => {
 		expect(useFlowStore.getState().isOnboarded).toBe(true)
 		useFlowStore.getState().resetOnboarded()
 		expect(useFlowStore.getState().isOnboarded).toBe(false)
-	})
-})
-
-describe('timetableHasData', () => {
-	it('detects non-empty persisted state', () => {
-		expect(timetableHasData(null)).toBe(false)
-		expect(timetableHasData('nope')).toBe(false)
-		expect(timetableHasData(JSON.stringify({ state: { a: [], b: {} } }))).toBe(
-			false
-		)
-		expect(timetableHasData(JSON.stringify({ state: { a: [1] } }))).toBe(true)
 	})
 })
