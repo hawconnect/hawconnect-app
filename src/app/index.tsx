@@ -1,10 +1,16 @@
 import { Redirect } from 'expo-router'
 import { useEffect, useState } from 'react'
+import { getDefaultDashboardOrder } from '@/contexts/dashboard'
+import { USER_GUEST } from '@/data/constants'
 import { useDashboardOrderStore } from '@/hooks/useDashboardOrderStore'
 import { useFlowStore } from '@/hooks/useFlowStore'
 import { useFoodFilterStore } from '@/hooks/useFoodFilterStore'
 import { useImportedCalendarStore } from '@/hooks/useImportedCalendarStore'
 import { useTimetableStore } from '@/hooks/useTimetableStore'
+import {
+	createDefaultFeatureFlagState,
+	type FeatureFlagState
+} from '@/lib/feature-flags'
 import {
 	decideStartRoute,
 	isExistingUser,
@@ -39,12 +45,28 @@ function waitForHydration(): Promise<void> {
 	).then(() => undefined)
 }
 
+/**
+ * Default dashboard orders a saved order may still equal: every user is a
+ * guest kind (see useUserKind), and the default depends on feature flags.
+ */
+function defaultDashboardOrders(): string[][] {
+	const off = createDefaultFeatureFlagState()
+	const on = Object.fromEntries(
+		Object.keys(off).map((key) => [key, true])
+	) as FeatureFlagState
+	return [off, on].map(
+		(flags) => getDefaultDashboardOrder(USER_GUEST, flags).shown
+	)
+}
+
 async function resolveStartRoute(): Promise<StartRoute> {
 	await waitForHydration()
 	const { isOnboarded, setOnboarded } = useFlowStore.getState()
 	if (isOnboarded === true)
 		return decideStartRoute({ isOnboarded, existing: false })
-	const existing = isExistingUser(await readOnboardingSignals())
+	const existing = isExistingUser(
+		readOnboardingSignals(defaultDashboardOrders())
+	)
 	if (existing) setOnboarded()
 	return decideStartRoute({ isOnboarded, existing })
 }

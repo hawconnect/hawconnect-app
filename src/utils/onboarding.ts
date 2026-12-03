@@ -1,5 +1,12 @@
+import { useDashboardOrderStore } from '@/hooks/useDashboardOrderStore'
+import { useFoodFilterStore } from '@/hooks/useFoodFilterStore'
 import { useImportedCalendarStore } from '@/hooks/useImportedCalendarStore'
-import { zustandStorage } from '@/utils/storage'
+import { useTimetableStore } from '@/hooks/useTimetableStore'
+import {
+	dashboardOrderDiffers,
+	foodFilterDiffers,
+	timetableDiffers
+} from '@/utils/onboarding-defaults'
 
 export type Campus =
 	| 'berliner-tor'
@@ -38,37 +45,42 @@ export function restaurantsToCampuses(restaurants: string[]): Campus[] {
 
 export interface OnboardingSignals {
 	importedCalendars: number
-	timetableKey: boolean
-	foodFilterKey: boolean
-	dashboardOrderKey: boolean
+	foodFilterChanged: boolean
+	dashboardOrderChanged: boolean
+	timetableChanged: boolean
 }
 
 export function isExistingUser(signals: OnboardingSignals): boolean {
 	return (
 		signals.importedCalendars > 0 ||
-		signals.timetableKey ||
-		signals.foodFilterKey ||
-		signals.dashboardOrderKey
+		signals.foodFilterChanged ||
+		signals.dashboardOrderChanged ||
+		signals.timetableChanged
 	)
 }
 
 /**
- * Call after the persisted stores have hydrated, so the key checks see
- * what hydration left in storage.
+ * Compares the hydrated stores with their defaults. Call after the persisted
+ * stores have hydrated. `dashboardDefaults` are the default dashboard orders
+ * (one per feature-flag state) a saved order may still equal.
  */
-export async function readOnboardingSignals(): Promise<OnboardingSignals> {
-	const read = async (key: string) =>
-		(await zustandStorage.getItem(key)) ?? null
-	const [timetable, foodFilter, dashboardOrder] = await Promise.all([
-		read('timetable-storage'),
-		read('food-filter-storage'),
-		read('dashboard-order-storage')
-	])
+export function readOnboardingSignals(
+	dashboardDefaults: readonly (readonly string[])[]
+): OnboardingSignals {
 	return {
 		importedCalendars: useImportedCalendarStore.getState().calendars.length,
-		timetableKey: typeof timetable === 'string',
-		foodFilterKey: typeof foodFilter === 'string',
-		dashboardOrderKey: typeof dashboardOrder === 'string'
+		foodFilterChanged: foodFilterDiffers(
+			useFoodFilterStore.getState(),
+			useFoodFilterStore.getInitialState()
+		),
+		dashboardOrderChanged: dashboardOrderDiffers(
+			useDashboardOrderStore.getState().shown,
+			dashboardDefaults
+		),
+		timetableChanged: timetableDiffers(
+			useTimetableStore.getState(),
+			useTimetableStore.getInitialState()
+		)
 	}
 }
 

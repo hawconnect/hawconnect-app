@@ -8,7 +8,7 @@
 	"progress": "Schritt {{current}} von {{total}}",
 	"welcome": {
 		"title": "Willkommen bei HAWConnect",
-		"lead": "Deine Campus-App für die HAW Hamburg. Von Studierenden gemacht, kostenlos, ohne Konto.",
+		"lead": "Deine Campus-App für die HAW Hamburg. Von Studierenden, für Studierende.",
 		"start": "Los geht's"
 	},
 	"features": {
