@@ -58,5 +58,11 @@
 		"allergens": "Allergene",
 		"allergensLead": "Gerichte mit diesen Stoffen ausblenden.",
 		"note": "Allergen-Infos stammen vom Studierendenwerk. Frag im Zweifel immer an der Theke nach."
+	},
+	"calendar": {
+		"title": "Stundenplan hinzufügen",
+		"lead": "Bleibt auf diesem Gerät.",
+		"help": "Füge den Kalender-Link aus myHAW ein oder wähle eine .ics-Datei. Weitere Kalender kannst du später unter Kalender hinzufügen.",
+		"showMeHow": "Zeig mir, wie"
 	}
 }

@@ -12,7 +12,8 @@ export interface OnboardingScreenProps {
 	title: string
 	lead?: string
 	children?: ReactNode
-	primary: {
+	/** Omit when the body drives its own actions (calendar step). */
+	primary?: {
 		label: string
 		testID: string
 		onPress(): void
@@ -58,6 +59,7 @@ export default function OnboardingScreen({
 		>
 			<ScrollView
 				className="flex-1"
+				keyboardShouldPersistTaps="handled"
 				contentContainerClassName="p-page gap-6 grow w-full max-w-[560px] self-center"
 			>
 				{step ? <ProgressDots step={step} /> : null}
@@ -75,13 +77,15 @@ export default function OnboardingScreen({
 				{children}
 			</ScrollView>
 			<View className="px-page pb-page pt-3 gap-2 w-full max-w-[560px] self-center">
-				<Button
-					testID={primary.testID}
-					disabled={primary.disabled}
-					onPress={primary.onPress}
-				>
-					{primary.label}
-				</Button>
+				{primary ? (
+					<Button
+						testID={primary.testID}
+						disabled={primary.disabled}
+						onPress={primary.onPress}
+					>
+						{primary.label}
+					</Button>
+				) : null}
 				{skip ? (
 					<Pressable
 						testID={skip.testID}
