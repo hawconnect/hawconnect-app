@@ -38,7 +38,7 @@ export function restaurantsToCampuses(restaurants: string[]): Campus[] {
 
 export interface OnboardingSignals {
 	importedCalendars: number
-	timetableData: boolean
+	timetableKey: boolean
 	foodFilterKey: boolean
 	dashboardOrderKey: boolean
 }
@@ -46,32 +46,16 @@ export interface OnboardingSignals {
 export function isExistingUser(signals: OnboardingSignals): boolean {
 	return (
 		signals.importedCalendars > 0 ||
-		signals.timetableData ||
+		signals.timetableKey ||
 		signals.foodFilterKey ||
 		signals.dashboardOrderKey
 	)
 }
 
-function hasContent(value: unknown): boolean {
-	if (Array.isArray(value)) return value.length > 0
-	if (value && typeof value === 'object') return Object.keys(value).length > 0
-	return false
-}
-
-export function timetableHasData(raw: string | null): boolean {
-	if (typeof raw !== 'string') return false
-	try {
-		const state = (JSON.parse(raw) as { state?: unknown }).state
-		return (
-			!!state &&
-			typeof state === 'object' &&
-			Object.values(state).some(hasContent)
-		)
-	} catch {
-		return false
-	}
-}
-
+/**
+ * Call after the persisted stores have hydrated, so the key checks see
+ * what hydration left in storage.
+ */
 export async function readOnboardingSignals(): Promise<OnboardingSignals> {
 	const read = async (key: string) =>
 		(await zustandStorage.getItem(key)) ?? null
@@ -82,7 +66,7 @@ export async function readOnboardingSignals(): Promise<OnboardingSignals> {
 	])
 	return {
 		importedCalendars: useImportedCalendarStore.getState().calendars.length,
-		timetableData: timetableHasData(timetable),
+		timetableKey: typeof timetable === 'string',
 		foodFilterKey: typeof foodFilter === 'string',
 		dashboardOrderKey: typeof dashboardOrder === 'string'
 	}
