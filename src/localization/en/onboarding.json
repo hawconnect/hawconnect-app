@@ -8,7 +8,7 @@
 	"progress": "Step {{current}} of {{total}}",
 	"welcome": {
 		"title": "Welcome to HAWConnect",
-		"lead": "Your campus app for HAW Hamburg. Made by students, free, no account needed.",
+		"lead": "Your campus app for HAW Hamburg. Made by students, for students.",
 		"start": "Get started"
 	},
 	"features": {

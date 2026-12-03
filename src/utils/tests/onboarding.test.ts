@@ -4,19 +4,26 @@ mock.module('expo-application', () => ({ nativeApplicationVersion: '1.0.0' }))
 
 const { useFlowStore } = await import('@/hooks/useFlowStore')
 const { useFoodFilterStore } = await import('@/hooks/useFoodFilterStore')
+const { useDashboardOrderStore } = await import(
+	'@/hooks/useDashboardOrderStore'
+)
+const { useTimetableStore, TimetableMode } = await import(
+	'@/hooks/useTimetableStore'
+)
 
 import {
 	campusesToRestaurants,
 	isExistingUser,
 	type OnboardingSignals,
+	readOnboardingSignals,
 	restaurantsToCampuses
 } from '@/utils/onboarding'
 
 const none: OnboardingSignals = {
 	importedCalendars: 0,
-	timetableKey: false,
-	foodFilterKey: false,
-	dashboardOrderKey: false
+	foodFilterChanged: false,
+	dashboardOrderChanged: false,
+	timetableChanged: false
 }
 
 describe('campusesToRestaurants', () => {
@@ -61,9 +68,9 @@ describe('isExistingUser', () => {
 
 	it('is true for any single signal', () => {
 		expect(isExistingUser({ ...none, importedCalendars: 1 })).toBe(true)
-		expect(isExistingUser({ ...none, timetableKey: true })).toBe(true)
-		expect(isExistingUser({ ...none, foodFilterKey: true })).toBe(true)
-		expect(isExistingUser({ ...none, dashboardOrderKey: true })).toBe(true)
+		expect(isExistingUser({ ...none, foodFilterChanged: true })).toBe(true)
+		expect(isExistingUser({ ...none, dashboardOrderChanged: true })).toBe(true)
+		expect(isExistingUser({ ...none, timetableChanged: true })).toBe(true)
 	})
 })
 
@@ -80,5 +87,51 @@ describe('store actions', () => {
 		expect(useFlowStore.getState().isOnboarded).toBe(true)
 		useFlowStore.getState().resetOnboarded()
 		expect(useFlowStore.getState().isOnboarded).toBe(false)
+	})
+})
+
+describe('readOnboardingSignals', () => {
+	const dashboardDefaults = [['timetable', 'events']]
+	const resetStores = () => {
+		useFoodFilterStore.setState(useFoodFilterStore.getInitialState(), true)
+		useDashboardOrderStore.setState(
+			useDashboardOrderStore.getInitialState(),
+			true
+		)
+		useTimetableStore.setState(useTimetableStore.getInitialState(), true)
+	}
+
+	it('treats default stores as a fresh install', () => {
+		resetStores()
+		// Written on start by the dashboard provider; not a user change.
+		useDashboardOrderStore.getState().setIntroduced(['calendar'])
+		const signals = readOnboardingSignals(dashboardDefaults)
+		expect(signals).toEqual(none)
+		expect(isExistingUser(signals)).toBe(false)
+	})
+
+	it('detects a changed food filter', () => {
+		resetStores()
+		useFoodFilterStore.getState().toggleQuickFilter('vegan')
+		expect(readOnboardingSignals(dashboardDefaults).foodFilterChanged).toBe(
+			true
+		)
+	})
+
+	it('detects a customised dashboard', () => {
+		resetStores()
+		useDashboardOrderStore.getState().setShown(['events', 'timetable'])
+		expect(readOnboardingSignals(dashboardDefaults).dashboardOrderChanged).toBe(
+			true
+		)
+	})
+
+	it('detects changed timetable settings', () => {
+		resetStores()
+		useTimetableStore.getState().setTimetableMode(TimetableMode.List)
+		expect(readOnboardingSignals(dashboardDefaults).timetableChanged).toBe(true)
+		resetStores()
+		useTimetableStore.getState().setShowCalendarEvents(true)
+		expect(readOnboardingSignals(dashboardDefaults).timetableChanged).toBe(true)
 	})
 })
