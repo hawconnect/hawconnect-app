@@ -7,11 +7,10 @@ import { useTranslation } from 'react-i18next'
 import { Platform, Pressable, Text, View } from 'react-native'
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context'
 import { useCSSVariable, useUniwind } from 'uniwind'
+import { allergenOptions } from '@/components/Food/allergen-options'
 import { contentColumn } from '@/components/Layout/content-column'
 import PlatformIcon from '@/components/Universal/icon'
-import allergenMap from '@/data/allergens.json'
 import { useFoodFilterStore } from '@/hooks/useFoodFilterStore'
-import type { LanguageKey } from '@/localization/i18n'
 import { lightTheme } from '@/styles/themes'
 import { QUICK_FILTERS, type QuickFilter } from '@/utils/food-filter'
 import { toColor } from '@/utils/uniwind-utils'
@@ -42,12 +41,7 @@ const ItemsPickerScreen = ({
 	// without alcohol), which filter the meal list.
 	let filteredEntries: PickerItem[] =
 		type === 'allergens'
-			? Object.entries(allergenMap)
-					.filter(([key]) => key !== '_source')
-					.map(([key, value]) => ({
-						key,
-						title: value[i18n.language as LanguageKey]
-					}))
+			? allergenOptions(i18n.language)
 			: QUICK_FILTERS.map((key) => ({
 					key,
 					title: t(`filter.quickFilters.${key}`)

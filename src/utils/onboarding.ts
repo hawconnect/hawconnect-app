@@ -2,6 +2,7 @@ import { useDashboardOrderStore } from '@/hooks/useDashboardOrderStore'
 import { useFoodFilterStore } from '@/hooks/useFoodFilterStore'
 import { useImportedCalendarStore } from '@/hooks/useImportedCalendarStore'
 import { useTimetableStore } from '@/hooks/useTimetableStore'
+import type { QuickFilter } from '@/utils/food-filter'
 import {
 	dashboardOrderDiffers,
 	foodFilterDiffers,
@@ -40,6 +41,25 @@ export function restaurantsToCampuses(restaurants: string[]): Campus[] {
 		(campus) =>
 			campus !== 'armgartstrasse' &&
 			restaurants.includes(CAMPUS_RESTAURANT[campus])
+	)
+}
+
+/** The quick filters the Food step offers; `favorite` is not part of it. */
+export const ONBOARDING_QUICK_FILTERS: readonly QuickFilter[] = [
+	'vegan',
+	'vegetarian',
+	'fish',
+	'noPork',
+	'noAlcohol'
+]
+
+/** Filters to toggle so `current` becomes `wanted`, limited to the onboarding filters. */
+export function quickFilterChanges(
+	current: QuickFilter[],
+	wanted: QuickFilter[]
+): QuickFilter[] {
+	return ONBOARDING_QUICK_FILTERS.filter(
+		(filter) => current.includes(filter) !== wanted.includes(filter)
 	)
 }
 

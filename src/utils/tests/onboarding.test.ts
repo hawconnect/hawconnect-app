@@ -15,6 +15,7 @@ import {
 	campusesToRestaurants,
 	isExistingUser,
 	type OnboardingSignals,
+	quickFilterChanges,
 	readOnboardingSignals,
 	restaurantsToCampuses
 } from '@/utils/onboarding'
@@ -133,5 +134,33 @@ describe('readOnboardingSignals', () => {
 		resetStores()
 		useTimetableStore.getState().setShowCalendarEvents(true)
 		expect(readOnboardingSignals(dashboardDefaults).timetableChanged).toBe(true)
+	})
+})
+
+describe('quickFilterChanges', () => {
+	it('adds a wanted filter', () => {
+		expect(quickFilterChanges([], ['vegan'])).toEqual(['vegan'])
+	})
+
+	it('removes a filter that is no longer wanted', () => {
+		expect(quickFilterChanges(['vegan'], [])).toEqual(['vegan'])
+	})
+
+	it('returns only the difference', () => {
+		expect(quickFilterChanges(['vegan', 'fish'], ['fish'])).toEqual(['vegan'])
+	})
+
+	it('never toggles favorite', () => {
+		expect(quickFilterChanges(['favorite'], [])).toEqual([])
+		expect(quickFilterChanges([], ['favorite'])).toEqual([])
+	})
+})
+
+describe('campus pre-selection after restart', () => {
+	it('restores the saved campus from the stored restaurants', () => {
+		useFoodFilterStore.getState().setSelectedRestaurants(['BergedorfMensa'])
+		expect(
+			restaurantsToCampuses(useFoodFilterStore.getState().selectedRestaurants)
+		).toEqual(['bergedorf'])
 	})
 })
