@@ -9,6 +9,7 @@ import flowDE from './de/flow.json'
 import foodDE from './de/food.json'
 import marketplaceDE from './de/marketplace.json'
 import navigationDE from './de/navigation.json'
+import onboardingDE from './de/onboarding.json'
 import settingsDE from './de/settings.json'
 import timetableDE from './de/timetable.json'
 import accessibilityEN from './en/accessibility.json'
@@ -19,6 +20,7 @@ import flowEN from './en/flow.json'
 import foodEN from './en/food.json'
 import marketplaceEN from './en/marketplace.json'
 import navigationEN from './en/navigation.json'
+import onboardingEN from './en/onboarding.json'
 import settingsEN from './en/settings.json'
 import timetableEN from './en/timetable.json'
 
@@ -32,6 +34,7 @@ const en = {
 	marketplace: marketplaceEN,
 	flow: flowEN,
 	timetable: timetableEN,
+	onboarding: onboardingEN,
 	accessibility: accessibilityEN
 }
 
@@ -45,6 +48,7 @@ const de = {
 	marketplace: marketplaceDE,
 	flow: flowDE,
 	timetable: timetableDE,
+	onboarding: onboardingDE,
 	accessibility: accessibilityDE
 }
 

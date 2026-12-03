@@ -1,0 +1,34 @@
+{
+	"actions": {
+		"continue": "Continue",
+		"skip": "Skip",
+		"skipSetup": "Skip setup",
+		"skipForNow": "Skip for now"
+	},
+	"progress": "Step {{current}} of {{total}}",
+	"welcome": {
+		"title": "Welcome to HAWConnect",
+		"lead": "Your campus app for HAW Hamburg. Made by students, free, no account needed.",
+		"start": "Get started"
+	},
+	"features": {
+		"title": "What's inside",
+		"lead": "Everything for your day on campus, in one app.",
+		"schedule": {
+			"title": "Schedule",
+			"description": "Your timetable and upcoming classes at a glance."
+		},
+		"food": {
+			"title": "Mensa menu",
+			"description": "Today's meals with filters for how you eat."
+		},
+		"map": {
+			"title": "Campus map",
+			"description": "Find buildings and rooms on every campus."
+		},
+		"campusLife": {
+			"title": "Campus Life",
+			"description": "Events, clubs and news from student life."
+		}
+	}
+}
