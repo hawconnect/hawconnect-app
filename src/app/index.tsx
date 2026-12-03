@@ -12,8 +12,8 @@ import {
 	type FeatureFlagState
 } from '@/lib/feature-flags'
 import {
-	decideStartRoute,
 	isExistingUser,
+	planStart,
 	readOnboardingSignals,
 	type StartRoute
 } from '@/utils/onboarding'
@@ -61,14 +61,15 @@ function defaultDashboardOrders(): string[][] {
 
 async function resolveStartRoute(): Promise<StartRoute> {
 	await waitForHydration()
-	const { isOnboarded, setOnboarded } = useFlowStore.getState()
-	if (isOnboarded === true)
-		return decideStartRoute({ isOnboarded, existing: false })
-	const existing = isExistingUser(
-		readOnboardingSignals(defaultDashboardOrders())
-	)
-	if (existing) setOnboarded()
-	return decideStartRoute({ isOnboarded, existing })
+	const flow = useFlowStore.getState()
+	const plan = planStart({
+		isOnboarded: flow.isOnboarded,
+		readExisting: () =>
+			isExistingUser(readOnboardingSignals(defaultDashboardOrders()))
+	})
+	if (plan.persist === 'onboarded') flow.setOnboarded()
+	if (plan.persist === 'started') flow.resetOnboarded()
+	return plan.route
 }
 
 /** Only `/` is gated: first launch opens onboarding, everything else Home. */

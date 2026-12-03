@@ -52,6 +52,7 @@ export default function OnboardingFeatures(): React.JSX.Element {
 					<View
 						key={key}
 						accessible
+						accessibilityLabel={`${t(`features.${key}.title`)}. ${t(`features.${key}.description`)}`}
 						className="flex-row items-center gap-4 bg-card border-hairline border-border rounded-base p-card"
 					>
 						<View
