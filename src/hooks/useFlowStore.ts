@@ -7,6 +7,7 @@ import { zustandStorage } from '@/utils/storage'
 interface FlowStore {
 	isOnboarded: boolean | undefined
 	setOnboarded: () => void
+	resetOnboarded: () => void
 
 	updatedVersion: string | undefined
 	toggleUpdated: () => void
@@ -23,6 +24,9 @@ export const useFlowStore = create<FlowStore>()(
 			isOnboarded: undefined,
 			setOnboarded: () => {
 				set({ isOnboarded: true })
+			},
+			resetOnboarded: () => {
+				set({ isOnboarded: false })
 			},
 
 			updatedVersion: undefined,

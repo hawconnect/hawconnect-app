@@ -15,6 +15,7 @@ interface FoodFilterStore {
 	showStatic: boolean | undefined
 	foodLanguage: FoodLanguage
 	toggleSelectedRestaurant: (name: string) => void
+	setSelectedRestaurants: (names: string[]) => void
 	toggleSelectedAllergens: (name: string) => void
 	initAllergenSelection: () => void
 	toggleSelectedPreferences: (name: string) => void
@@ -29,6 +30,7 @@ interface FoodFilterStore {
 const initialState: Omit<
 	FoodFilterStore,
 	| 'toggleSelectedRestaurant'
+	| 'setSelectedRestaurants'
 	| 'toggleSelectedAllergens'
 	| 'initAllergenSelection'
 	| 'toggleSelectedPreferences'
@@ -63,6 +65,9 @@ export const useFoodFilterStore = create<FoodFilterStore>()(
 					}
 					return { selectedRestaurants: newSelection }
 				})
+			},
+			setSelectedRestaurants: (names: string[]) => {
+				set({ selectedRestaurants: names })
 			},
 			toggleSelectedAllergens: (name: string) => {
 				set((state) => {
