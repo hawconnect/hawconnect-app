@@ -1,5 +1,4 @@
 import { Tabs } from 'expo-router'
-import { BottomTabBar } from 'expo-router/js-tabs'
 import type { JSX } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useWindowDimensions } from 'react-native'
@@ -7,6 +6,7 @@ import { useCSSVariable } from 'uniwind'
 import { SettingsTabButton } from '@/components/Settings/tab-button'
 import PlatformIcon from '@/components/Universal/icon'
 import { toColor } from '@/utils/uniwind-utils'
+import MobileTabBar from './mobile-tab-bar.web'
 import SideRail from './side-rail.web'
 import { SIDE_RAIL_MIN_WIDTH } from './sidebar-breakpoint'
 
@@ -28,7 +28,7 @@ const TabLayout = (): JSX.Element => {
 	return (
 		<Tabs
 			tabBar={(props) =>
-				isMobile ? <BottomTabBar {...props} /> : <SideRail {...props} />
+				isMobile ? <MobileTabBar {...props} /> : <SideRail {...props} />
 			}
 			screenOptions={{
 				tabBarPosition: isMobile ? 'bottom' : 'left',
