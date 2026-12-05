@@ -62,7 +62,8 @@
 	"calendar": {
 		"title": "Stundenplan hinzufügen",
 		"lead": "Bleibt auf diesem Gerät.",
-		"help": "Füge den Kalender-Link aus myHAW ein oder wähle eine .ics-Datei. Weitere Kalender kannst du später unter Kalender hinzufügen.",
+		"leadSignedIn": "Wird mit deinem HAWConnect-Konto synchronisiert und verschlüsselt gespeichert.",
+		"help": "Weitere Kalender kannst du später unter Kalender hinzufügen.",
 		"showMeHow": "Zeig mir, wie"
 	},
 	"done": {

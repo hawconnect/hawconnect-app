@@ -6,6 +6,7 @@ import type { QuickFilter } from '@/utils/food-filter'
 import {
 	dashboardOrderDiffers,
 	foodFilterDiffers,
+	sameMembers,
 	timetableDiffers
 } from '@/utils/onboarding-defaults'
 
@@ -42,6 +43,19 @@ export function restaurantsToCampuses(restaurants: string[]): Campus[] {
 			campus !== 'armgartstrasse' &&
 			restaurants.includes(CAMPUS_RESTAURANT[campus])
 	)
+}
+
+/**
+ * Campuses the Campus step starts with. The default selection (every Mensa)
+ * is not the student's choice, so it starts with nothing ticked; a changed
+ * selection is shown as its campuses.
+ */
+export function initialCampusSelection(
+	current: readonly string[],
+	defaults: readonly string[]
+): Campus[] {
+	if (sameMembers(current, defaults)) return []
+	return restaurantsToCampuses([...current])
 }
 
 /** The quick filters the Food step offers; `favorite` is not part of it. */
@@ -108,7 +122,8 @@ export type StartRoute = '/onboarding' | '/(tabs)'
 
 /**
  * Where `/` leads. `true` opens Home and `false` means onboarding is running
- * (started, or asked for again), so it always opens onboarding. Only
+ * (started by the gate, not finished), so it always opens onboarding.
+ * Settings → Onboarding only navigates there and does not change the flag. Only
  * `undefined` (never decided) lets existing-user content skip it.
  */
 export function decideStartRoute(state: {

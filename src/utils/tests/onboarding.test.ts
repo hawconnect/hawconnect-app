@@ -13,6 +13,7 @@ const { useTimetableStore, TimetableMode } = await import(
 
 import {
 	campusesToRestaurants,
+	initialCampusSelection,
 	isExistingUser,
 	type OnboardingSignals,
 	quickFilterChanges,
@@ -59,6 +60,32 @@ describe('restaurantsToCampuses', () => {
 				'Unknown'
 			])
 		).toEqual(['berliner-tor', 'bergedorf', 'finkenau'])
+	})
+})
+
+describe('initialCampusSelection', () => {
+	const defaults = ['BerlinerTorMensa', 'BergedorfMensa', 'FinkenauMensa']
+
+	it('ticks nothing while the selection equals the default', () => {
+		expect(initialCampusSelection(defaults, defaults)).toEqual([])
+	})
+
+	it('ignores order when comparing with the default', () => {
+		expect(
+			initialCampusSelection(
+				['FinkenauMensa', 'BerlinerTorMensa', 'BergedorfMensa'],
+				defaults
+			)
+		).toEqual([])
+	})
+
+	it('maps a changed selection to campuses', () => {
+		expect(initialCampusSelection(['BergedorfMensa'], defaults)).toEqual([
+			'bergedorf'
+		])
+		expect(
+			initialCampusSelection(['BerlinerTorMensa', 'FinkenauMensa'], defaults)
+		).toEqual(['berliner-tor', 'finkenau'])
 	})
 })
 

@@ -101,11 +101,18 @@ export default function OnboardingScreen({
 	return (
 		<View
 			className="flex-1 bg-background"
-			style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}
+			style={{
+				paddingTop: insets.top,
+				paddingBottom: insets.bottom,
+				paddingLeft: insets.left,
+				paddingRight: insets.right
+			}}
 		>
 			<ScrollView
 				className="flex-1"
 				keyboardShouldPersistTaps="handled"
+				// iOS: scrolls inputs and the inline actions clear of the keyboard.
+				automaticallyAdjustKeyboardInsets
 				contentContainerClassName={`p-page gap-6 grow w-full max-w-[560px] self-center${centered || inline ? ' justify-center' : ''}`}
 			>
 				{step ? <ProgressDots step={step} /> : null}

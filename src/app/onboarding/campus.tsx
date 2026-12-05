@@ -10,7 +10,7 @@ import {
 	CAMPUSES,
 	type Campus,
 	campusesToRestaurants,
-	restaurantsToCampuses
+	initialCampusSelection
 } from '@/utils/onboarding'
 import { toColor } from '@/utils/uniwind-utils'
 
@@ -28,7 +28,10 @@ export default function OnboardingCampus(): React.JSX.Element {
 		(state) => state.setSelectedRestaurants
 	)
 	const [selected, setSelected] = useState<Campus[]>(() =>
-		restaurantsToCampuses(useFoodFilterStore.getState().selectedRestaurants)
+		initialCampusSelection(
+			useFoodFilterStore.getState().selectedRestaurants,
+			useFoodFilterStore.getInitialState().selectedRestaurants
+		)
 	)
 	const primary = String(
 		toColor(useCSSVariable('--color-primary')) ?? '#40296c'
