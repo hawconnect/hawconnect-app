@@ -1,5 +1,7 @@
-appId: ${APP_ID}
----
+# No config header: this subflow is shared by native flows (appId) and the
+# web flow (url, only WEB_URL defined). Maestro runs a runFlow file's commands
+# with the calling flow's app/url, and a header-less file is a plain command
+# list, so nothing here references APP_ID.
 # Fresh install / fresh browser: the account gate (login-guest) comes first,
 # then `/` redirects to /onboarding (onboarding-start). An already onboarded
 # guest lands on home-screen directly. Used by native and web flows.

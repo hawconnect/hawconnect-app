@@ -120,7 +120,10 @@ tags:
     timeout: 10000
 - assertVisible:
     id: "account-sign-in-entry"
-- assertVisible: "(Show introduction again|Einführung erneut zeigen)"
+# FormList rows: web may expose the row title ("Onboarding") instead of
+# the testID as resource-id, so both are accepted.
+- assertVisible:
+    id: "(settings-onboarding-link|Onboarding)"
 # Appearance → Theme pull-down (ThemeMenu). The trigger carries both a testID
 # and an accessibilityLabel; web may expose either as resource-id.
 - tapOn:
@@ -148,6 +151,8 @@ tags:
     timeout: 10000
 - tapOn:
     id: "settings-appearance-menu-auto"
+# The trigger showed "Dark" until now; it must switch to the System title.
+- assertNotVisible: "(Dark|Dunkel)"
 - assertVisible: "System"
 
 # 404

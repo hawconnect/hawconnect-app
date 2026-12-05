@@ -42,12 +42,18 @@ tags:
     id: "onboarding-continue"
 
 # Campus
+# A fresh profile has all three Mensas selected (useFoodFilterStore
+# selectedRestaurants default), so Berliner Tor, Bergedorf and Finkenau start
+# checked (restaurantsToCampuses). Deselect Bergedorf and Finkenau to keep
+# only Berliner Tor; tapping Berliner Tor would uncheck it.
 - extendedWaitUntil:
     visible:
       id: "onboarding-campus-berliner-tor"
     timeout: 15000
 - tapOn:
-    id: "onboarding-campus-berliner-tor"
+    id: "onboarding-campus-bergedorf"
+- tapOn:
+    id: "onboarding-campus-finkenau"
 - runFlow:
     when:
       platform: Android
@@ -55,6 +61,12 @@ tags:
       - assertVisible:
           id: "onboarding-campus-berliner-tor"
           checked: true
+      - assertVisible:
+          id: "onboarding-campus-bergedorf"
+          checked: false
+      - assertVisible:
+          id: "onboarding-campus-finkenau"
+          checked: false
 - tapOn:
     id: "onboarding-continue"
 
@@ -106,7 +118,8 @@ tags:
 - assertVisible: "(Food|Essen)"
 - assertVisible: "(Profile|Profil)"
 
-# Food tab: the campus and the vegan filter from onboarding are active.
+# Food tab: only the Berliner Tor Mensa and the vegan filter from onboarding
+# are active.
 - tapOn: "(Food|Essen)"
 - extendedWaitUntil:
     visible:
@@ -130,6 +143,20 @@ tags:
     commands:
       - assertVisible:
           id: "multi-option-BerlinerTorMensa"
+          text: ".*(selected|ausgewählt).*"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: "multi-option-BergedorfMensa"
+          checked: false
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertNotVisible:
+          id: "multi-option-BergedorfMensa"
           text: ".*(selected|ausgewählt).*"
 - tapOn:
     id: "food-flags-link"

@@ -83,6 +83,7 @@ tags:
           selected: true
 - tapOn:
     id: "settings-appearance-menu-light"
+- assertNotVisible: "(Dark|Dunkel)"
 - assertVisible: "(Light|Hell)"
 - tapOn:
     id: "settings-appearance-menu"
@@ -92,4 +93,6 @@ tags:
     timeout: 10000
 - tapOn:
     id: "settings-appearance-menu-auto"
+# The trigger showed "Light" until now; it must switch to the System title.
+- assertNotVisible: "(Light|Hell)"
 - assertVisible: "System"
