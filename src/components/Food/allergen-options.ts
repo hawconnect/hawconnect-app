@@ -1,5 +1,6 @@
 import allergenMap from '@/data/allergens.json'
 import type { LanguageKey } from '@/localization/i18n'
+import { isAdditiveCode } from '@/utils/food-filter'
 
 export interface AllergenOption {
 	key: string
@@ -17,15 +18,9 @@ export function allergenOptions(language: string): AllergenOption[] {
 }
 
 /**
- * Additive codes in the Studierendenwerk data are the numbers 1 to 10; real
- * allergens use letter codes (Ei, Mi, GlW, ...). Decided by the code format,
- * never by the name.
+ * Only the allergens, without additives (numbered codes, decided by the code
+ * format, never by the name). The full list stays in the picker.
  */
-export function isAdditiveKey(key: string): boolean {
-	return /^\d+$/.test(key)
-}
-
-/** Only the allergens, without additives. The full list stays in the picker. */
 export function allergenOnlyOptions(language: string): AllergenOption[] {
-	return allergenOptions(language).filter(({ key }) => !isAdditiveKey(key))
+	return allergenOptions(language).filter(({ key }) => !isAdditiveCode(key))
 }

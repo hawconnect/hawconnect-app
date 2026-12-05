@@ -70,6 +70,8 @@ const Button = ({
 	return (
 		<TouchableOpacity
 			testID={testID}
+			accessibilityRole="button"
+			accessibilityState={{ disabled: isDisabled, busy: loading }}
 			disabled={isDisabled}
 			onPress={onPress}
 			className={buttonClassName}

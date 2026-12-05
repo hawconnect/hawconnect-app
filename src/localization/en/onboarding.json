@@ -62,7 +62,8 @@
 	"calendar": {
 		"title": "Add your timetable",
 		"lead": "Stays on this device.",
-		"help": "Paste the calendar link from myHAW or choose an .ics file. You can add more calendars later under Calendar.",
+		"leadSignedIn": "Synced to your HAWConnect account and stored encrypted.",
+		"help": "You can add more calendars later under Calendar.",
 		"showMeHow": "Show me how"
 	},
 	"done": {

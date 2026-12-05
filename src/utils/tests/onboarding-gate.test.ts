@@ -14,7 +14,7 @@ describe('decideStartRoute', () => {
 		)
 	})
 
-	it('opens onboarding again after the introduction was reset', () => {
+	it('opens onboarding while it was started but not finished', () => {
 		expect(decideStartRoute({ isOnboarded: false, existing: false })).toBe(
 			'/onboarding'
 		)
@@ -26,7 +26,7 @@ describe('decideStartRoute', () => {
 		)
 	})
 
-	it('keeps an existing user in onboarding after "Show introduction again"', () => {
+	it('keeps a started onboarding open even when content looks existing', () => {
 		expect(decideStartRoute({ isOnboarded: false, existing: true })).toBe(
 			'/onboarding'
 		)

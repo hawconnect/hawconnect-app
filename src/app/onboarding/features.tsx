@@ -43,7 +43,7 @@ export default function OnboardingFeatures(): React.JSX.Element {
 				testID: 'onboarding-skip-setup',
 				onPress: () => {
 					setOnboarded()
-					router.replace('/(tabs)')
+					router.dismissTo('/(tabs)')
 				}
 			}}
 		>

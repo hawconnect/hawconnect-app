@@ -63,7 +63,7 @@ export default function OnboardingDone(): React.JSX.Element {
 				testID: 'onboarding-done',
 				onPress: () => {
 					setOnboarded()
-					router.replace('/(tabs)')
+					router.dismissTo('/(tabs)')
 				}
 			}}
 		>

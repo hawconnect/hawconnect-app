@@ -9,7 +9,6 @@ import type { ThemeMenuOption } from '@/components/Settings/theme-menu.types'
 import FormList from '@/components/Universal/form-list'
 import type { LucideIcon } from '@/components/Universal/icon'
 import { projectLinks } from '@/data/project-links'
-import { useFlowStore } from '@/hooks/useFlowStore'
 import {
 	type ThemeColor,
 	usePreferencesStore
@@ -36,7 +35,6 @@ export default function SettingsMenu(): React.JSX.Element {
 	const setInterfaceFont = usePreferencesStore(
 		(state) => state.setInterfaceFont
 	)
-	const resetOnboarded = useFlowStore((state) => state.resetOnboarded)
 	const isDark = useUniwind().theme === 'dark'
 
 	const appearanceOptions: ThemeMenuOption[] = [
@@ -149,10 +147,7 @@ export default function SettingsMenu(): React.JSX.Element {
 					testID: 'settings-onboarding-link',
 					title: t('menu.formlist.preferences.onboarding'),
 					icon: { ios: 'sparkles', android: 'auto_awesome', web: 'Sparkles' },
-					onPress: () => {
-						resetOnboarded()
-						router.push('/onboarding')
-					}
+					onPress: () => router.push('/onboarding')
 				},
 				{
 					title: t('menu.formlist.preferences.language'),

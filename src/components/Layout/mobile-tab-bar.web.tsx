@@ -39,7 +39,9 @@ export default function MobileTabBar({
 				borderTopColor: border,
 				borderTopWidth: 1,
 				paddingTop: 6,
-				// Web-only CSS: keeps the bar above the iOS home indicator.
+				// Web-only CSS. env(safe-area-inset-bottom) is 0 while the page has
+				// no `viewport-fit=cover`, so this is 8px today; it starts keeping
+				// the bar above the iOS home indicator if viewport-fit is added.
 				paddingBottom: 'max(8px, env(safe-area-inset-bottom))' as never
 			}}
 		>
