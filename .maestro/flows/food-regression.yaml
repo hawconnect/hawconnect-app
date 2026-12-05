@@ -82,43 +82,43 @@ tags:
 - tapOn: "(Food Preferences|Essenspräferenzen)"
 - extendedWaitUntil:
     visible:
-      id: "multi-option-Reimanns"
+      id: "multi-option-BerlinerTorMensa"
     timeout: 120000
 - waitForAnimationToEnd:
     timeout: 3000
 - tapOn:
-    id: "multi-option-Reimanns"
+    id: "multi-option-BerlinerTorMensa"
     retryTapIfNoChange: false
 - runFlow:
     when:
       platform: Android
     commands:
       - assertVisible:
-          id: "multi-option-Reimanns"
+          id: "multi-option-BerlinerTorMensa"
           checked: false
 - runFlow:
     when:
       platform: iOS
     commands:
       - assertNotVisible:
-          id: "multi-option-Reimanns"
+          id: "multi-option-BerlinerTorMensa"
           text: ".*(selected|ausgewählt).*"
 - tapOn:
-    id: "multi-option-Reimanns"
+    id: "multi-option-BerlinerTorMensa"
     retryTapIfNoChange: false
 - runFlow:
     when:
       platform: Android
     commands:
       - assertVisible:
-          id: "multi-option-Reimanns"
+          id: "multi-option-BerlinerTorMensa"
           checked: true
 - runFlow:
     when:
       platform: iOS
     commands:
       - assertVisible:
-          id: "multi-option-Reimanns"
+          id: "multi-option-BerlinerTorMensa"
           text: ".*(selected|ausgewählt).*"
 - tapOn:
     id: "food-allergens-link"

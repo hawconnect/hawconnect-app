@@ -6,56 +6,21 @@ tags:
   - map
   - navigation
 ---
-- openLink: "${WEB_URL}/onboarding"
-- waitForAnimationToEnd:
-    timeout: 5000
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-continue"
-    timeout: 30000
-- assertVisible: ".*(Alles an einem Ort|Everything in one place).*"
-- assertVisible: ".*(Von Studierenden für Studierende|By students for students).*"
-- assertVisible: ".*(Weit verbreitet und vertrauenswürdig|Widely used and trustworthy).*"
-- tapOn:
-    id: "onboarding-continue"
-    retryTapIfNoChange: true
+# Fresh headless browser: the account gate (SignInScreen) comes first. Web
+# offers "Continue as guest" (login-guest) like native; after it `/` redirects
+# to /onboarding on a fresh profile. The shared subflow handles both screens.
+- openLink: "${WEB_URL}"
 - runFlow:
-    when:
-      visible:
-        id: "onboarding-continue"
-    commands:
-      # The web accessibility tree does not expose the Reanimated-enabled
-      # state. Retry after the intro has had time to enable the real button.
-      - tapOn:
-          id: "onboarding-continue"
-          retryTapIfNoChange: true
-- extendedWaitUntil:
-    visible:
-      id: "login-guest"
-    timeout: 120000
-# Do not center: Maestro web treats the already-visible guest link as gone
-# after a centering scroll (100% visibility + centerElement).
-- scrollUntilVisible:
-    element:
-      id: "login-guest"
-    direction: DOWN
-    timeout: 15000
-    visibilityPercentage: 40
-    centerElement: false
-- tapOn:
-    id: "login-guest"
-- extendedWaitUntil:
-    visible:
-      id: "home-screen"
-    timeout: 20000
+    file: "../subflows/complete-onboarding-as-guest.yaml"
 
-# Sidebar / tab navigation (guest)
+# Sidebar / tab navigation (guest). Without an imported calendar the
+# Calendar tab shows the import form.
 - tapOn: "(Calendar|Kalender)"
 - extendedWaitUntil:
     visible:
       id: "timetable-screen"
     timeout: 15000
-- assertVisible: ".*(Sign in|Anmelden).*"
+- assertVisible: "(?i).*(Add calendar|Kalender hinzufügen).*"
 - tapOn: "(Home|Startseite)"
 - extendedWaitUntil:
     visible:
@@ -70,6 +35,8 @@ tags:
     timeout: 30000
 - assertVisible:
     id: "map-canvas"
+# On web, Maestro maps accessibilityLabel / aria-label → resource-id.
+# "Zoom in" / "Zoom out" are the MapLibre NavigationControl buttons.
 - repeat:
     times: 3
     commands:
@@ -81,26 +48,21 @@ tags:
     start: "70%, 35%"
     end: "30%, 35%"
     duration: 700
-# On web, Maestro maps accessibilityLabel → resource-id (not visible text / testID).
-- tapOn:
-    id: "(Floor picker|Etagenauswahl)"
-- extendedWaitUntil:
-    visible:
-      id: "-1"
-    timeout: 10000
-- tapOn:
-    id: "-1"
+# Building BT7 ("Berliner Tor 7") from src/data/haw-buildings.json.
 - tapOn:
     id: "map-search-input"
-- inputText: "B106"
+- inputText: "Berliner Tor 7"
 - extendedWaitUntil:
-    visible: "B106"
+    visible:
+      id: "map-search-result-Berliner Tor 7"
     timeout: 15000
 - tapOn:
-    id: "map-search-result-B106"
-- assertVisible:
-    id: "map-room-detail"
-- assertVisible: "B106"
+    id: "map-search-result-Berliner Tor 7"
+- extendedWaitUntil:
+    visible:
+      id: "map-room-detail"
+    timeout: 15000
+- assertVisible: ".*BT7 · Berliner Tor 7.*"
 
 # Food menu + meal detail
 - openLink: "${WEB_URL}/food"
@@ -129,12 +91,14 @@ tags:
 - tapOn:
     id: "food-meal-entry"
     index: 0
-# Animated.ScrollView testID is not exposed in Maestro's web tree.
-- extendedWaitUntil:
-    visible: ".*(Student|Guest|Gast|Employee|Mitarbeiter).*"
-    timeout: 15000
-- assertVisible:
-    id: "(Home, back|Startseite, zurück)"
+# Animated.ScrollView testID is not exposed in Maestro's web tree; the
+# detail footer (food details.footer) only renders on the meal detail.
+- scrollUntilVisible:
+    element: ".*(before consume anything|bevor du etwas zu dir nimmst).*"
+    direction: DOWN
+    timeout: 20000
+    visibilityPercentage: 40
+    centerElement: false
 - openLink: "${WEB_URL}/food"
 - extendedWaitUntil:
     visible:
@@ -144,8 +108,9 @@ tags:
     id: "(Food Preferences|Essenspräferenzen)"
 - extendedWaitUntil:
     visible:
-      id: "multi-option-Reimanns"
+      id: "multi-option-BerlinerTorMensa"
     timeout: 10000
+- assertVisible: "Mensa Berliner Tor"
 
 # Settings + theme persistence (reload via openLink)
 - openLink: "${WEB_URL}/settings"
@@ -154,23 +119,36 @@ tags:
       id: "settings-screen"
     timeout: 10000
 - assertVisible:
-    id: "guest-login-banner"
-# FormList rows expose title as resource-id on web, not settings-theme-link.
-- openLink: "${WEB_URL}/theme"
+    id: "account-sign-in-entry"
+- assertVisible: "(Show introduction again|Einführung erneut zeigen)"
+# Appearance → Theme pull-down (ThemeMenu). The trigger carries both a testID
+# and an accessibilityLabel; web may expose either as resource-id.
+- tapOn:
+    id: "(settings-appearance-menu|Theme|Design)"
 - extendedWaitUntil:
     visible:
-      id: "theme-screen"
+      id: "settings-appearance-menu-dark"
     timeout: 10000
-- tapOn: "(Dark|Dunkel)"
+- tapOn:
+    id: "settings-appearance-menu-dark"
+- assertNotVisible:
+    id: "settings-appearance-menu-dark"
 - assertVisible: "(Dark|Dunkel)"
-- openLink: "${WEB_URL}/theme"
+- openLink: "${WEB_URL}/settings"
 - extendedWaitUntil:
     visible:
-      id: "theme-screen"
+      id: "settings-screen"
     timeout: 10000
 - assertVisible: "(Dark|Dunkel)"
-- tapOn: "(Automatic|Automatisch)"
-- assertVisible: "(Automatic|Automatisch)"
+- tapOn:
+    id: "(settings-appearance-menu|Theme|Design)"
+- extendedWaitUntil:
+    visible:
+      id: "settings-appearance-menu-auto"
+    timeout: 10000
+- tapOn:
+    id: "settings-appearance-menu-auto"
+- assertVisible: "System"
 
 # 404
 - openLink: "${WEB_URL}/this-route-must-not-exist"

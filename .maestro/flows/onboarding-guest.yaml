@@ -5,6 +5,8 @@ tags:
   - guest
   - native-module
 ---
+# Fresh install: account gate → guest → every onboarding step → Home, then
+# the choices made in onboarding show up in Food Preferences.
 - launchApp:
     clearState: true
     stopApp: true
@@ -13,78 +15,87 @@ tags:
       location: never
 - runFlow:
     file: "../subflows/reconnect-development-client.yaml"
-- openLink: "hawconnect://onboarding"
-- waitForAnimationToEnd:
-    timeout: 3000
-- extendedWaitUntil:
-    visible:
-      id: "onboarding-continue"
-      enabled: true
-    timeout: 30000
-- assertVisible: ".*(Alles an einem Ort|Everything in one place).*"
-- assertVisible: ".*(Von Studierenden für Studierende|By students for students).*"
-- assertVisible: ".*(Weit verbreitet und vertrauenswürdig|Widely used and trustworthy).*"
-- tapOn:
-    id: "onboarding-continue"
 - extendedWaitUntil:
     visible:
       id: "login-guest"
     timeout: 120000
+- assertVisible:
+    id: "login-submit"
 - tapOn:
-    id: "login-username"
-- eraseText
-- inputText: "maestro-test-user"
+    id: "login-guest"
+
+# Welcome
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-start"
+    timeout: 60000
+- assertVisible: "(Welcome to HAWConnect|Willkommen bei HAWConnect)"
+- tapOn:
+    id: "onboarding-start"
+
+# Features
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-skip-setup"
+    timeout: 15000
+- tapOn:
+    id: "onboarding-continue"
+
+# Campus
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-campus-berliner-tor"
+    timeout: 15000
+- tapOn:
+    id: "onboarding-campus-berliner-tor"
 - runFlow:
     when:
       platform: Android
-      visible: "Try out your stylus"
     commands:
-      - tapOn: "Cancel"
+      - assertVisible:
+          id: "onboarding-campus-berliner-tor"
+          checked: true
 - tapOn:
-    id: "login-password"
-- eraseText
-- inputText: "not-a-real-password"
+    id: "onboarding-continue"
+
+# Food
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-food-vegan"
+    timeout: 15000
+- tapOn:
+    id: "onboarding-food-vegan"
 - runFlow:
     when:
       platform: Android
     commands:
-      - pressKey: Back
+      - assertVisible:
+          id: "onboarding-food-vegan"
+          checked: true
+- tapOn:
+    id: "onboarding-continue"
+
+# Timetable: skip without importing
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-calendar-help"
+    timeout: 15000
+- tapOn:
+    id: "onboarding-skip"
+
+# Done
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-done"
+    timeout: 15000
+- tapOn:
+    id: "onboarding-done"
 - runFlow:
     when:
       platform: iOS
+      visible: "(Allow Once|Allow While Using App|Einmal erlauben|Beim Verwenden der App erlauben)"
     commands:
-      - tapOn: "(Los geht's|Get started)"
-- extendedWaitUntil:
-    visible:
-      id: "login-submit"
-      enabled: true
-    timeout: 30000
-- tapOn:
-    id: "login-toggle-password"
-- tapOn:
-    id: "login-username"
-- eraseText
-- tapOn:
-    id: "login-password"
-- eraseText
-- tapOn: "(Los geht's|Get started)"
-- runFlow:
-    when:
-      visible: ".*(Anmeldedaten wiederhergestellt|Credentials restored).*"
-    commands:
-      - tapOn: "OK"
-      - tapOn:
-          id: "login-username"
-      - eraseText
-      - tapOn:
-          id: "login-password"
-      - eraseText
-      - tapOn: "(Los geht's|Get started)"
-- assertVisible:
-    id: "login-submit"
-    enabled: false
-- tapOn:
-    id: "login-guest"
+      - tapOn: "(Allow Once|Allow While Using App|Einmal erlauben|Beim Verwenden der App erlauben)"
 - extendedWaitUntil:
     visible:
       id: "home-screen"
@@ -94,6 +105,54 @@ tags:
 - assertVisible: "(Map|Karte)"
 - assertVisible: "(Food|Essen)"
 - assertVisible: "(Profile|Profil)"
+
+# Food tab: the campus and the vegan filter from onboarding are active.
+- tapOn: "(Food|Essen)"
+- extendedWaitUntil:
+    visible:
+      id: "food-screen"
+    timeout: 20000
+- tapOn: "(Food Preferences|Essenspräferenzen)"
+- extendedWaitUntil:
+    visible:
+      id: "multi-option-BerlinerTorMensa"
+    timeout: 20000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: "multi-option-BerlinerTorMensa"
+          checked: true
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible:
+          id: "multi-option-BerlinerTorMensa"
+          text: ".*(selected|ausgewählt).*"
+- tapOn:
+    id: "food-flags-link"
+- extendedWaitUntil:
+    visible:
+      id: "flags-option-vegan"
+    timeout: 10000
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: "flags-option-vegan"
+          checked: true
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - assertVisible:
+          id: "flags-option-vegan"
+          text: ".*(selected|ausgewählt).*"
+
+# Onboarding is not shown again after a restart.
 - stopApp
 - openLink: ${DEV_CLIENT_URL}
 - waitForAnimationToEnd:
@@ -102,3 +161,5 @@ tags:
     visible:
       id: "home-screen"
     timeout: 20000
+- assertNotVisible:
+    id: "onboarding-start"

@@ -29,7 +29,8 @@ tags:
     visible:
       id: "timetable-screen"
     timeout: 15000
-- assertVisible: ".*(Sign in|Anmelden).*"
+# No imported calendar yet: the Calendar tab shows the import form.
+- assertVisible: "(?i).*(Add calendar|Kalender hinzufügen).*"
 - runFlow:
     file: "../subflows/open-map-tab.yaml"
 - tapOn: "(Food|Essen)"
@@ -43,9 +44,9 @@ tags:
       id: "settings-screen"
     timeout: 15000
 - assertVisible:
-    id: "guest-login-banner"
+    id: "account-sign-in-entry"
 - tapOn:
-    id: "guest-login-banner"
+    id: "account-sign-in-entry"
 - extendedWaitUntil:
     visible:
       id: "login-guest"

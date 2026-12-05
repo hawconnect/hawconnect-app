@@ -49,12 +49,14 @@ tags:
     id: "map-screen"
 - tapOn:
     id: "map-search-input"
-- inputText: "B106"
+# Building BT7 ("Berliner Tor 7") from src/data/haw-buildings.json.
+- inputText: "Berliner Tor 7"
 - extendedWaitUntil:
-    visible: "B106"
+    visible:
+      id: "map-search-result-Berliner Tor 7"
     timeout: 15000
 - tapOn:
-    id: "map-search-result-B106"
+    id: "map-search-result-Berliner Tor 7"
 - extendedWaitUntil:
     visible:
       id: "map-room-detail"

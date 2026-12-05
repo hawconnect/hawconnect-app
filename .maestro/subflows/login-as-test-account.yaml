@@ -1,51 +1,61 @@
 appId: ${APP_ID}
 name: login-as-test-account
 ---
-# Credentials must be supplied at runtime through UNIVERSITY_TEST_USERNAME and
-# UNIVERSITY_TEST_PASSWORD. Never commit test-account credentials to a flow.
+# Credentials must be supplied at runtime through UNIVERSITY_TEST_USERNAME
+# (the HAWConnect account e-mail) and UNIVERSITY_TEST_PASSWORD. Never commit
+# test-account credentials to a flow.
+#
+# Sign-in happens on the HAWConnect login site (hawconnect-backend
+# src/login/pages.ts signInPage), opened by `login-submit` in a system sign-in
+# sheet. Its fields are labelled "Email address"/"E-Mail-Adresse" and
+# "Password"/"Passwort".
+# The page also embeds Cloudflare Turnstile, so the test environment must use
+# Turnstile test keys (or none) for this subflow to pass.
 - extendedWaitUntil:
     visible:
-      id: "onboarding-continue|home-screen|guest-login-banner|login-guest"
+      id: "login-submit|onboarding-start|home-screen"
     timeout: 120000
+# Already past the gate (guest or onboarding): open the sign-in screen.
 - runFlow:
     when:
       visible:
-        id: "onboarding-continue"
+        id: "onboarding-start"
     commands:
+      - tapOn:
+          id: "onboarding-start"
       - extendedWaitUntil:
           visible:
-            id: "onboarding-continue"
-            enabled: true
-          timeout: 30000
+            id: "onboarding-skip-setup"
+          timeout: 15000
       - tapOn:
-          id: "onboarding-continue"
-      - waitForAnimationToEnd:
-          timeout: 3000
-- runFlow:
-    when:
-      visible: ".*(Anmeldedaten wiederhergestellt|Credentials restored).*"
-    commands:
-      - tapOn: "OK"
+          id: "onboarding-skip-setup"
+      - extendedWaitUntil:
+          visible:
+            id: "home-screen"
+          timeout: 20000
 - runFlow:
     when:
       visible:
         id: "home-screen"
     commands:
       - openLink: "hawconnect://login"
-- runFlow:
-    when:
-      visible:
-        id: "guest-login-banner"
-    commands:
-      - tapOn:
-          id: "guest-login-banner"
 - extendedWaitUntil:
     visible:
-      id: "login-guest"
-    timeout: 120000
+      id: "login-submit"
+    timeout: 60000
 - tapOn:
-    id: "login-username"
-- eraseText
+    id: "login-submit"
+# iOS asks before ASWebAuthenticationSession opens the login site.
+- runFlow:
+    when:
+      platform: iOS
+      visible: "(?i).*(wants to use|möchte).*"
+    commands:
+      - tapOn: "(Continue|Fortfahren|Weiter)"
+- extendedWaitUntil:
+    visible: "(Email address|E-Mail-Adresse)"
+    timeout: 60000
+- tapOn: "(Email address|E-Mail-Adresse)"
 - inputText: ${UNIVERSITY_TEST_USERNAME}
 - runFlow:
     when:
@@ -53,17 +63,34 @@ name: login-as-test-account
       visible: "Try out your stylus"
     commands:
       - tapOn: "Cancel"
-- tapOn:
-    id: "login-password"
-- eraseText
+- tapOn: "(Password|Passwort)"
 - inputText: ${UNIVERSITY_TEST_PASSWORD}
-- tapOn:
-    id: "login-submit"
+# The page title and the submit button both read "Sign in"/"Anmelden";
+# submitting with Enter avoids tapping the title.
+- pressKey: Enter
 - runFlow:
     when:
       visible: '(Passwort sichern\?|Save Password\?)'
     commands:
       - tapOn: "(Später|Not Now|Not now)"
+# A fresh install opens onboarding after sign-in.
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-start|home-screen"
+    timeout: 120000
+- runFlow:
+    when:
+      visible:
+        id: "onboarding-start"
+    commands:
+      - tapOn:
+          id: "onboarding-start"
+      - extendedWaitUntil:
+          visible:
+            id: "onboarding-skip-setup"
+          timeout: 15000
+      - tapOn:
+          id: "onboarding-skip-setup"
 - extendedWaitUntil:
     visible:
       id: "home-screen"
