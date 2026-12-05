@@ -155,6 +155,88 @@ tags:
 - assertNotVisible: "(Dark|Dunkel)"
 - assertVisible: "System"
 
+# Onboarding from Settings, every step. Skip setup above did not touch the
+# food filter, so the Mensa selection is still the default and the Campus
+# step starts with nothing ticked (initialCampusSelection).
+- openLink: "${WEB_URL}/settings"
+- extendedWaitUntil:
+    visible:
+      id: "settings-screen"
+    timeout: 10000
+- tapOn:
+    id: "(settings-onboarding-link|Onboarding)"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-start"
+    timeout: 15000
+- tapOn:
+    id: "onboarding-start"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-skip-setup"
+    timeout: 15000
+- tapOn:
+    id: "onboarding-continue"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-campus-berliner-tor"
+    timeout: 15000
+- tapOn:
+    id: "onboarding-campus-berliner-tor"
+- tapOn:
+    id: "onboarding-continue"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-food-vegan"
+    timeout: 15000
+- tapOn:
+    id: "onboarding-food-vegan"
+- tapOn:
+    id: "onboarding-continue"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-calendar-help"
+    timeout: 15000
+- tapOn:
+    id: "onboarding-skip"
+- extendedWaitUntil:
+    visible:
+      id: "onboarding-done"
+    timeout: 15000
+- tapOn:
+    id: "onboarding-done"
+- extendedWaitUntil:
+    visible:
+      id: "home-screen"
+    timeout: 20000
+# Food Preferences: only Berliner Tor and the vegan filter are active.
+- openLink: "${WEB_URL}/food"
+- extendedWaitUntil:
+    visible:
+      id: "food-screen"
+    timeout: 20000
+- tapOn:
+    id: "(Food Preferences|Essenspräferenzen)"
+- extendedWaitUntil:
+    visible:
+      id: "multi-option-BerlinerTorMensa"
+    timeout: 10000
+- assertVisible:
+    id: "multi-option-BerlinerTorMensa"
+    checked: true
+- assertVisible:
+    id: "multi-option-BergedorfMensa"
+    checked: false
+- tapOn:
+    id: "food-flags-link"
+- extendedWaitUntil:
+    visible:
+      id: "flags-option-vegan"
+    timeout: 10000
+- assertVisible:
+    id: "flags-option-vegan"
+    checked: true
+
 # 404
 - openLink: "${WEB_URL}/this-route-must-not-exist"
 - assertVisible: ".*(Not found|Nicht gefunden).*"
