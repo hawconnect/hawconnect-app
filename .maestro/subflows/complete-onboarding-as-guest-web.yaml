@@ -1,0 +1,40 @@
+url: ${WEB_URL}
+---
+# Web twin of complete-onboarding-as-guest.yaml. Maestro needs a config
+# section in every subflow, and the web run defines only WEB_URL, so the web
+# flow cannot share the native subflow's appId header.
+# Fresh browser: the account gate (login-guest) comes first, then `/`
+# redirects to /onboarding (onboarding-start). An already onboarded guest
+# lands on home-screen directly.
+- extendedWaitUntil:
+    visible:
+      id: "login-guest|onboarding-start|home-screen"
+    timeout: 120000
+- runFlow:
+    when:
+      visible:
+        id: "login-guest"
+    commands:
+      - tapOn:
+          id: "login-guest"
+      - extendedWaitUntil:
+          visible:
+            id: "onboarding-start|home-screen"
+          timeout: 60000
+- runFlow:
+    when:
+      visible:
+        id: "onboarding-start"
+    commands:
+      - tapOn:
+          id: "onboarding-start"
+      - extendedWaitUntil:
+          visible:
+            id: "onboarding-skip-setup"
+          timeout: 15000
+      - tapOn:
+          id: "onboarding-skip-setup"
+- extendedWaitUntil:
+    visible:
+      id: "home-screen"
+    timeout: 60000

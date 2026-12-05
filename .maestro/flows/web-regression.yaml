@@ -8,10 +8,10 @@ tags:
 ---
 # Fresh headless browser: the account gate (SignInScreen) comes first. Web
 # offers "Continue as guest" (login-guest) like native; after it `/` redirects
-# to /onboarding on a fresh profile. The shared subflow handles both screens.
+# to /onboarding on a fresh profile. The web subflow handles both screens.
 - openLink: "${WEB_URL}"
 - runFlow:
-    file: "../subflows/complete-onboarding-as-guest.yaml"
+    file: "../subflows/complete-onboarding-as-guest-web.yaml"
 
 # Sidebar / tab navigation (guest). Without an imported calendar the
 # Calendar tab shows the import form.
