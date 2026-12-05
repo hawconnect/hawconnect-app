@@ -25,23 +25,25 @@ tags:
     visible:
       id: "settings-screen"
     timeout: 10000
+# Appearance → Theme pull-down (ThemeMenu, testID settings-appearance-menu;
+# its rows are settings-appearance-menu-<auto|light|dark>).
 - scrollUntilVisible:
     element:
-      id: "settings-theme-link"
+      id: "settings-appearance-menu"
     direction: DOWN
     timeout: 10000
     centerElement: true
 - tapOn:
-    id: "settings-theme-link"
+    id: "settings-appearance-menu"
 - extendedWaitUntil:
     visible:
-      id: "theme-screen"
+      id: "settings-appearance-menu-dark"
     timeout: 10000
 - tapOn:
-    id: "radio-option-dark"
-- assertVisible:
-    id: "radio-option-dark"
-    selected: true
+    id: "settings-appearance-menu-dark"
+- assertNotVisible:
+    id: "settings-appearance-menu-dark"
+- assertVisible: "(Dark|Dunkel)"
 - stopApp
 - launchApp:
     clearState: false
@@ -50,6 +52,10 @@ tags:
     timeout: 5000
 - runFlow:
     file: "../subflows/reconnect-development-client.yaml"
+- extendedWaitUntil:
+    visible:
+      id: "home-screen"
+    timeout: 60000
 - tapOn: "(Profile|Profil)"
 - extendedWaitUntil:
     visible:
@@ -57,28 +63,33 @@ tags:
     timeout: 10000
 - scrollUntilVisible:
     element:
-      id: "settings-theme-link"
+      id: "settings-appearance-menu"
     direction: DOWN
     timeout: 10000
     centerElement: true
+- assertVisible: "(Dark|Dunkel)"
 - tapOn:
-    id: "settings-theme-link"
+    id: "settings-appearance-menu"
 - extendedWaitUntil:
     visible:
-      id: "theme-screen"
+      id: "settings-appearance-menu-dark"
     timeout: 10000
-- assertVisible:
-    id: "radio-option-dark"
-    selected: true
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - assertVisible:
+          id: "settings-appearance-menu-dark"
+          selected: true
 - tapOn:
-    id: "radio-option-light"
-    retryTapIfNoChange: false
-- assertVisible:
-    id: "radio-option-light"
-    selected: true
+    id: "settings-appearance-menu-light"
+- assertVisible: "(Light|Hell)"
 - tapOn:
-    id: "radio-option-auto"
-    retryTapIfNoChange: false
-- assertVisible:
-    id: "radio-option-auto"
-    selected: true
+    id: "settings-appearance-menu"
+- extendedWaitUntil:
+    visible:
+      id: "settings-appearance-menu-auto"
+    timeout: 10000
+- tapOn:
+    id: "settings-appearance-menu-auto"
+- assertVisible: "System"

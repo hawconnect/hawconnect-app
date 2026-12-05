@@ -1,6 +1,8 @@
 appId: ${APP_ID}
 ---
-- openLink: "hawconnect://onboarding"
+# Fresh install / fresh browser: the account gate (login-guest) comes first,
+# then `/` redirects to /onboarding (onboarding-start). An already onboarded
+# guest lands on home-screen directly. Used by native and web flows.
 - waitForAnimationToEnd:
     timeout: 3000
 # If Metro never attached, iOS may still show the bare Development Build shell.
@@ -11,42 +13,36 @@ appId: ${APP_ID}
     commands:
       - runFlow:
           file: "reconnect-development-client.yaml"
-      - openLink: "hawconnect://onboarding"
       - waitForAnimationToEnd:
           timeout: 3000
-- runFlow:
-    when:
-      visible:
-        id: "onboarding-continue"
-    commands:
-      - extendedWaitUntil:
-          visible:
-            id: "onboarding-continue"
-            enabled: true
-          timeout: 30000
-      - assertVisible: ".*(Alles an einem Ort|Everything in one place).*"
-      - assertVisible: ".*(Von Studierenden für Studierende|By students for students).*"
-      - assertVisible: ".*(Weit verbreitet und vertrauenswürdig|Widely used and trustworthy).*"
-      - tapOn:
-          id: "onboarding-continue"
-      - waitForAnimationToEnd:
-          timeout: 3000
-      - runFlow:
-          when:
-            visible: ".*(Anmeldedaten wiederhergestellt|Credentials restored).*"
-          commands:
-            - tapOn: "OK"
 - extendedWaitUntil:
     visible:
-      id: "login-guest"
+      id: "login-guest|onboarding-start|home-screen"
     timeout: 120000
 - runFlow:
     when:
-      visible: ".*(Anmeldedaten wiederhergestellt|Credentials restored).*"
+      visible:
+        id: "login-guest"
     commands:
-      - tapOn: "OK"
-- tapOn:
-    id: "login-guest"
+      - tapOn:
+          id: "login-guest"
+      - extendedWaitUntil:
+          visible:
+            id: "onboarding-start|home-screen"
+          timeout: 60000
+- runFlow:
+    when:
+      visible:
+        id: "onboarding-start"
+    commands:
+      - tapOn:
+          id: "onboarding-start"
+      - extendedWaitUntil:
+          visible:
+            id: "onboarding-skip-setup"
+          timeout: 15000
+      - tapOn:
+          id: "onboarding-skip-setup"
 - runFlow:
     when:
       platform: iOS

@@ -25,7 +25,7 @@ tags:
       id: "settings-screen"
     timeout: 20000
 - assertNotVisible:
-    id: "guest-login-banner"
+    id: "account-sign-in-entry"
 - runFlow:
     file: "../subflows/open-deep-link.yaml"
     env:

@@ -53,4 +53,4 @@ tags:
       id: "settings-screen"
     timeout: 10000
 - assertVisible:
-    id: "guest-login-banner"
+    id: "account-sign-in-entry"
