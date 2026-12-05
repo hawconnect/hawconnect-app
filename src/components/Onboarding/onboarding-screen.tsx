@@ -1,6 +1,12 @@
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Pressable, ScrollView, Text, View } from 'react-native'
+import {
+	Pressable,
+	ScrollView,
+	Text,
+	useWindowDimensions,
+	View
+} from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Button from '@/components/Universal/button'
 
@@ -20,6 +26,10 @@ export interface OnboardingScreenProps {
 		disabled?: boolean
 	}
 	skip?: { label: string; testID: string; onPress(): void }
+	/** Shown above the title, e.g. the logo on the welcome step. */
+	hero?: ReactNode
+	/** Centre hero, title and lead vertically and horizontally (welcome step). */
+	centered?: boolean
 }
 
 function ProgressDots({ step }: { step: number }): React.JSX.Element {
@@ -49,34 +59,21 @@ export default function OnboardingScreen({
 	lead,
 	children,
 	primary,
-	skip
+	skip,
+	hero,
+	centered = false
 }: OnboardingScreenProps): React.JSX.Element {
 	const insets = useSafeAreaInsets()
-	return (
-		<View
-			className="flex-1 bg-background"
-			style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}
-		>
-			<ScrollView
-				className="flex-1"
-				keyboardShouldPersistTaps="handled"
-				contentContainerClassName="p-page gap-6 grow w-full max-w-[560px] self-center"
+	const { width, height } = useWindowDimensions()
+	// On large screens (tablets, desktop web) the actions sit right under the
+	// content and the whole step is centred, instead of being pinned to the
+	// bottom edge far away from it. Phones keep the pinned, thumb-friendly bar.
+	const inline = width >= 768 && height >= 600
+	const actions =
+		primary || skip ? (
+			<View
+				className={`gap-2 w-full max-w-[560px] self-center${inline ? ' pt-2' : ' px-page pb-page pt-3'}`}
 			>
-				{step ? <ProgressDots step={step} /> : null}
-				<View className="gap-3">
-					<Text
-						className="text-text text-3xl font-bold"
-						accessibilityRole="header"
-					>
-						{title}
-					</Text>
-					{lead ? (
-						<Text className="text-label text-base leading-[22px]">{lead}</Text>
-					) : null}
-				</View>
-				{children}
-			</ScrollView>
-			<View className="px-page pb-page pt-3 gap-2 w-full max-w-[560px] self-center">
 				{primary ? (
 					<Button
 						testID={primary.testID}
@@ -100,6 +97,42 @@ export default function OnboardingScreen({
 					</Pressable>
 				) : null}
 			</View>
+		) : null
+	return (
+		<View
+			className="flex-1 bg-background"
+			style={{ paddingTop: insets.top, paddingBottom: insets.bottom }}
+		>
+			<ScrollView
+				className="flex-1"
+				keyboardShouldPersistTaps="handled"
+				contentContainerClassName={`p-page gap-6 grow w-full max-w-[560px] self-center${centered || inline ? ' justify-center' : ''}`}
+			>
+				{step ? <ProgressDots step={step} /> : null}
+				{hero ? (
+					<View className="items-center" accessible={false}>
+						{hero}
+					</View>
+				) : null}
+				<View className={`gap-3${centered ? ' items-center' : ''}`}>
+					<Text
+						className={`text-text text-3xl font-bold${centered ? ' text-center' : ''}`}
+						accessibilityRole="header"
+					>
+						{title}
+					</Text>
+					{lead ? (
+						<Text
+							className={`text-label text-base leading-[22px]${centered ? ' text-center' : ''}`}
+						>
+							{lead}
+						</Text>
+					) : null}
+				</View>
+				{children}
+				{inline ? actions : null}
+			</ScrollView>
+			{inline ? null : actions}
 		</View>
 	)
 }
