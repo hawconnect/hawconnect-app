@@ -19,6 +19,7 @@ export default function ChoiceChip({
 			testID={testID}
 			accessibilityRole="checkbox"
 			accessibilityState={{ checked }}
+			aria-checked={checked}
 			onPress={onPress}
 			hitSlop={4}
 			className={`min-h-11 px-4 justify-center rounded-infinite border-hairline active:opacity-60 ${checked ? 'bg-primary border-primary' : 'bg-card border-border'}`}

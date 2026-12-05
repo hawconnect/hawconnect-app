@@ -73,6 +73,7 @@ export default function OnboardingCampus(): React.JSX.Element {
 							testID={TEST_IDS[campus]}
 							accessibilityRole="checkbox"
 							accessibilityState={{ checked }}
+							aria-checked={checked}
 							onPress={() => toggle(campus)}
 							className={`flex-row items-center gap-4 rounded-base p-card border-hairline active:opacity-60 ${checked ? 'bg-primary-background border-primary' : 'bg-card border-border'}`}
 						>
