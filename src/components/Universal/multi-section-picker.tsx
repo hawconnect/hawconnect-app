@@ -43,6 +43,7 @@ const MultiSectionPicker = ({
 								checked: selectedItemKeys.has(item.key),
 								disabled: item.disabled
 							}}
+							aria-checked={selectedItemKeys.has(item.key)}
 							onPress={() => {
 								if (!item.disabled) {
 									if (Platform.OS === 'ios') void selectionAsync()

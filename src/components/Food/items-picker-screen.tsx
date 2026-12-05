@@ -114,6 +114,7 @@ const ItemsPickerScreen = ({
 					testID={`${type}-option-${item.key}`}
 					accessibilityRole="checkbox"
 					accessibilityState={{ checked: isSelected }}
+					aria-checked={isSelected}
 					className="bg-card rounded-2xl p-4 flex-row items-center justify-between h-full"
 					onPress={toggleItem}
 				>
